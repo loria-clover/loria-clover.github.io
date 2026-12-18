@@ -2161,3 +2161,11 @@ img,video{max-width:100%}
 .post-comments .wl-comment-status .wl-btn:hover{color:var(--accent);border-color:transparent}
 .post-comments .wl-comment-status .wl-btn:disabled,.post-comments .wl-comment-status .wl-btn[disabled]{background:#4a7c59;color:#faf6ee;cursor:default;opacity:1}
 html[data-theme="dark"] .post-comments .wl-comment-status .wl-btn:disabled{background:#38634a;color:#eef3e9}
+/* 回复框：头像行与关闭按钮对齐，关闭钮落在面板右上角内 */
+.post-comments .wl-reply-wrapper{position:relative;margin:14px 0 6px}
+.post-comments .wl-reply-wrapper .wl-login-info{padding-right:40px}
+.post-comments .wl-reply-wrapper .wl-panel{margin-bottom:0}
+.post-comments .wl-close{position:absolute;top:44px;inset-inline-end:8px;z-index:3;width:28px;height:28px;padding:0;display:grid;place-items:center;border:1px solid var(--line-soft);border-radius:50%;background:var(--paper-2);line-height:1;cursor:pointer}
+.post-comments .wl-close-icon{color:var(--ink-soft);width:14px;height:14px}
+.post-comments .wl-close:hover{border-color:var(--accent)}
+.post-comments .wl-close:hover .wl-close-icon{color:var(--accent)}
