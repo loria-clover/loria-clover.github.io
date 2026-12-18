@@ -234,6 +234,31 @@
       <p>文章下面就能留言。有话想说也可以直接写邮件给我——认真写的，我会认真回。</p>
       <p>— Loria 🍀</p>
     </div>
+
+    
+
+<section class="post-comments">
+  <h3 class="post-comments-title">留下回声</h3>
+  <div id="waline"></div>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.css">
+  <script type="module">
+    import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.js';
+    init({
+      el: '#waline',
+      serverURL: 'https://loria-waline.vercel.app',
+      path: window.location.pathname,
+      lang: 'zh-CN',
+      dark: 'html[data-theme="dark"]',
+      reaction: true,
+      pageview: true,
+      comment: true,
+      requiredMeta: ['nick'],
+      login: 'enable',
+    });
+  </script>
+</section>
+
+
   </article>
 
   </main>

@@ -1927,3 +1927,6 @@ img,video{max-width:100%}
   .site-controls .menu-toggle{display:inline-flex !important}
   .site-subtitle{display:none !important}
 }
+
+/* 友链申请说明（2026-12-18）：暖纸小字，不花哨 */
+.links-apply{margin:36px 0 8px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--ink-soft);font-size:14.5px;line-height:1.9}
