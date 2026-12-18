@@ -49,7 +49,7 @@
   
 
   
-  <link rel="stylesheet" href="/styles/main.css?v=20261218m">
+  <link rel="stylesheet" href="/styles/main.css?v=20261218n">
 
   
   
@@ -300,22 +300,38 @@
           
 
 <section class="post-comments">
-  <h3 class="post-comments-title">留下回声</h3>
+  <div class="post-comments-head">
+    <h3 class="post-comments-title">留下回声</h3>
+    <a id="waline-admin-entry" class="waline-admin-entry" href="https://loria-comment-admin.vercel.app" target="_blank" rel="noopener noreferrer" hidden>管理评论 🍀</a>
+  </div>
   <div id="waline"></div>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.css">
   <script type="module">
     import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.js';
-    // 登录改跳新评论后台（晨台），不再打开官方 Waline UI
-    const _open = window.open.bind(window);
-    window.open = function(url, ...rest) {
-      if (typeof url === 'string' && url.includes('loria-waline.vercel.app/ui')) {
-        return _open('https://loria-comment-admin.vercel.app', '_blank', 'noopener');
+    const serverURL = 'https://loria-waline.vercel.app';
+    // 官方登录弹窗（访客+管理员共用）；管理员登录后显示新后台入口
+    const adminEntry = document.getElementById('waline-admin-entry');
+    const syncAdminEntry = (user) => {
+      let current = user;
+      if (!current) {
+        try { current = JSON.parse(localStorage.getItem('WALINE_USER') || '{}'); } catch { current = {}; }
       }
-      return _open(url, ...rest);
+      if (adminEntry) adminEntry.hidden = current?.type !== 'administrator';
     };
+    syncAdminEntry();
+    window.addEventListener('message', (event) => {
+      try {
+        if (event.origin !== new URL(serverURL).origin) return;
+      } catch { return; }
+      if (event.data?.type === 'userInfo') syncAdminEntry(event.data.data);
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'WALINE_USER') syncAdminEntry();
+    });
+    setInterval(syncAdminEntry, 1500);
     init({
       el: '#waline',
-      serverURL: 'https://loria-waline.vercel.app',
+      serverURL,
       path: window.location.pathname,
       lang: 'zh-CN',
       dark: 'html[data-theme="dark"]',
@@ -419,7 +435,7 @@
   
 
   
-  <script src="/scripts/main.js?v=20261218m" defer></script>
+  <script src="/scripts/main.js?v=20261218n" defer></script>
 
   
   

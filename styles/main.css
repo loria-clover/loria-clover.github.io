@@ -2138,3 +2138,16 @@ img,video{max-width:100%}
 .footer-views{font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em;white-space:nowrap}
 .footer-views span{color:var(--ink-2);font-variant-numeric:tabular-nums}
 #umami-post-views span{font-variant-numeric:tabular-nums}
+
+/* 官方登录弹窗入口 + 管理员新后台入口（暖纸四叶草） */
+.post-comments-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.waline-admin-entry{flex:none;font-size:13px;line-height:1;color:var(--accent-2,#38634a);border:1px solid var(--line-soft);border-radius:999px;padding:7px 12px;background:var(--paper-2);text-decoration:none}
+.waline-admin-entry:hover{border-color:var(--accent);color:var(--accent)}
+.waline-admin-entry[hidden]{display:none}
+.post-comments .wl-login-info{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--ink-2);font-family:var(--font-body)}
+.post-comments .wl-login-info .wl-avatar{position:relative;width:38px;height:38px}
+.post-comments .wl-login-info .wl-avatar img{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-soft);background:var(--paper-2)}
+.post-comments .wl-logout-btn{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border:1px solid var(--line-soft);border-radius:50%;background:var(--paper);color:var(--ink-soft);display:grid;place-items:center;cursor:pointer;padding:0}
+.post-comments .wl-logout-btn:hover{color:#b3261e;border-color:#b3261e}
+.post-comments .wl-login-nick{color:var(--ink);font-weight:700;text-decoration:none}
+.post-comments .wl-login-nick:hover{color:var(--accent)}
