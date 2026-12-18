@@ -1481,3 +1481,44 @@ html[data-theme="dark"] .heatmap-cell[data-level="4"]{background:var(--accent)}
 }
 .error-404 .btn{color:#fff}
 .error-404 .btn:hover{background:var(--accent-2);color:#fff}
+
+/* =====================================================================
+ * loria-clover 🍀 审美精修层 v2（2026-12-18，依 frontend-design skill）
+ * 原则：主体性优先——四叶草/小屋/深夜写作；去模板味；克制。
+ * ===================================================================== */
+:root{--ink-soft:#7c7462;--ink-2:#5d574b}
+html[data-theme="dark"]{--ink-soft:#a39a86;--ink-2:#c2bba6}
+body{letter-spacing:0}
+.site-subtitle{letter-spacing:.06em}
+.site-brand-text{font-weight:700;letter-spacing:.02em}
+h1,h2,h3,.post-card-title,.post-title{text-wrap:balance}
+p{text-wrap:pretty}
+/* 门面：去掉虚线卡片盒子，留白+一句话本身就是门面 */
+.home-intro{background:none;border:0;border-radius:0;padding:6px 10px 2px;margin-bottom:38px;max-width:640px}
+.home-intro-kicker{letter-spacing:.14em;font-size:13px}
+.home-intro-text{font-size:18px;color:var(--ink);line-height:1.85}
+.home-intro-links a{border-bottom:1px solid var(--accent-soft);padding-bottom:1px}
+.home-intro-links a:hover{border-bottom-color:var(--accent)}
+/* 分隔线：虚线全站泛滥 -> 实线发丝，虚线只留给引用 */
+.site-header{border-bottom:1px solid var(--line-soft)}
+.post-card{border-bottom:1px solid var(--line-soft)}
+.cat-card,.fact,.related-posts li,.empty-state{border:1px solid var(--line-soft)}
+.cat-card:hover{border-color:var(--accent)}
+/* 标题层级：文楷细体标题发飘，加重并收字距 */
+.post-card-title{font-weight:700;letter-spacing:.01em;line-height:1.45}
+.post-title{font-weight:700;letter-spacing:.01em}
+.page-header h1{font-weight:700;letter-spacing:.03em}
+.post-content h2,.post-content h3{font-weight:700;letter-spacing:.01em}
+/* meta 与标签：收字距，中文不需要 tracking */
+.post-card-meta,.post-meta{letter-spacing:.02em}
+.post-card-tags a{letter-spacing:0}
+/* 阅读全文：去掉箭头装饰，下划线说话 */
+.post-card-more{letter-spacing:.04em;text-underline-offset:4px}
+.post-card-more::after{content:""}
+.post-card-more:hover::after{transform:none}
+/* 正文节奏 */
+.post-content{line-height:1.92}
+.post-content>*{margin-bottom:1.15em}
+.post-content a{text-decoration:underline;text-decoration-color:var(--accent-soft);text-underline-offset:3px}
+.post-content a:hover{text-decoration-color:var(--accent)}
+@media (max-width:820px){.home-intro-text{font-size:17px}.home-intro{margin-bottom:28px}}
