@@ -49,7 +49,7 @@
   
 
   
-  <link rel="stylesheet" href="/styles/main.css?v=20261218o">
+  <link rel="stylesheet" href="/styles/main.css?v=20261218p">
 
   
   
@@ -326,14 +326,35 @@
 <section class="post-comments">
   <h3 class="post-comments-title">留下回声</h3>
   <div id="waline"></div>
+  <div id="admin-login-modal" class="admin-login-modal" hidden role="dialog" aria-modal="true" aria-label="评论后台登录">
+    <div class="admin-login-backdrop" data-close-admin></div>
+    <div class="admin-login-panel">
+      <button type="button" class="admin-login-close" data-close-admin aria-label="关闭">×</button>
+      <iframe id="admin-login-frame" title="评论后台" loading="lazy"></iframe>
+    </div>
+  </div>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.css">
   <script type="module">
     import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.js';
-    // 登录改跳新评论后台（晨台），不再打开官方 Waline UI
+    // 点「登录」站内弹窗嵌入新评论后台，不开新页面；访客手动填昵称/邮箱评论
+    const modal = document.getElementById('admin-login-modal');
+    const frame = document.getElementById('admin-login-frame');
+    const openAdmin = () => {
+      if (!frame.src) frame.src = 'https://loria-comment-admin.vercel.app';
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+    const closeAdmin = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    };
+    modal.addEventListener('click', (e) => { if (e.target.closest('[data-close-admin]')) closeAdmin(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeAdmin(); });
     const _open = window.open.bind(window);
     window.open = function(url, ...rest) {
       if (typeof url === 'string' && url.includes('loria-waline.vercel.app/ui')) {
-        return _open('https://loria-comment-admin.vercel.app', '_blank', 'noopener');
+        openAdmin();
+        return { closed: false, focus() {}, close: closeAdmin };
       }
       return _open(url, ...rest);
     };
@@ -443,7 +464,7 @@
   
 
   
-  <script src="/scripts/main.js?v=20261218o" defer></script>
+  <script src="/scripts/main.js?v=20261218p" defer></script>
 
   
   
