@@ -284,7 +284,7 @@
     // 这里写入 WALINE_USER 并刷新，评论区即带管理员身份（博主标识、自动填充）。
     const ADMIN_ORIGIN = 'https://loria-comment-admin.vercel.app';
     const openAdmin = () => {
-      const url = ADMIN_ORIGIN + '/?opener=' + encodeURIComponent(window.location.origin) + '&return=' + encodeURIComponent(window.location.href);
+      const url = ADMIN_ORIGIN + '/?intent=login&opener=' + encodeURIComponent(window.location.origin) + '&return=' + encodeURIComponent(window.location.href);
       const win = window.open(url, '_blank');
       if (!win) window.location.href = url; // 弹窗被拦截时兜底跳转
     };
