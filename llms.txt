@@ -33,6 +33,7 @@
 
 每天扫X/GitHub/官方文档，五维评分80+才推荐；周日晚周刊复盘
 
+- [每日升级 · 第 2 期：动手之前，先对齐、先看证据](https://loria.are.ink/post/daily-upgrade-02/): 每日升级第2期：5条80分以上推荐——Impeccable层级双测试、grill-me需求拷问、设计skill对照实测榜、Code Mode省额度实测、Claude Code 2.1.353，附五维评分。
 - [每日升级 · 第 1 期：调 UI 的时间，先花在动手之前](https://loria.are.ink/post/daily-upgrade-01/): 每日升级第1期：5条80分以上推荐拼成一条UI流水线——动手前研究真实产品、设计规则沉淀成DESIGN.md、交付前用带数字的规则审计，附五维评分。
 
 ## 羊毛日报
