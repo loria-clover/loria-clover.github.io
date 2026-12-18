@@ -49,7 +49,7 @@
   
 
   
-  <link rel="stylesheet" href="/styles/main.css?v=20261218p">
+  <link rel="stylesheet" href="/styles/main.css?v=20261218q">
 
   
   
@@ -276,38 +276,57 @@
 <section class="post-comments">
   <h3 class="post-comments-title">留下回声</h3>
   <div id="waline"></div>
-  <div id="admin-login-modal" class="admin-login-modal" hidden role="dialog" aria-modal="true" aria-label="评论后台登录">
-    <div class="admin-login-backdrop" data-close-admin></div>
-    <div class="admin-login-panel">
-      <button type="button" class="admin-login-close" data-close-admin aria-label="关闭">×</button>
-      <iframe id="admin-login-frame" title="评论后台" loading="lazy"></iframe>
-    </div>
-  </div>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.css">
   <script type="module">
     import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.js';
-    // 点「登录」站内弹窗嵌入新评论后台，不开新页面；访客手动填昵称/邮箱评论
-    const modal = document.getElementById('admin-login-modal');
-    const frame = document.getElementById('admin-login-frame');
+    // 点「登录」新开页面到新评论后台（PC/手机一致，不用站内弹窗、不走官方 UI）；
+    // 后台登录后按 Waline 官方机制 postMessage({type:'userInfo',data}) 回传，
+    // 这里写入 WALINE_USER 并刷新，评论区即带管理员身份（博主标识、自动填充）。
+    const ADMIN_ORIGIN = 'https://loria-comment-admin.vercel.app';
     const openAdmin = () => {
-      if (!frame.src) frame.src = 'https://loria-comment-admin.vercel.app';
-      modal.hidden = false;
-      document.body.style.overflow = 'hidden';
+      const url = ADMIN_ORIGIN + '/?opener=' + encodeURIComponent(window.location.origin);
+      const win = window.open(url, '_blank');
+      if (!win) window.location.href = url; // 弹窗被拦截时兜底跳转
     };
-    const closeAdmin = () => {
-      modal.hidden = true;
-      document.body.style.overflow = '';
-    };
-    modal.addEventListener('click', (e) => { if (e.target.closest('[data-close-admin]')) closeAdmin(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeAdmin(); });
+    document.getElementById('waline').addEventListener('click', (e) => {
+      const btn = e.target.closest('button.wl-btn');
+      if (btn && !btn.classList.contains('primary') && /^(登录|Login)$/.test(btn.textContent.trim())) {
+        e.preventDefault();
+        e.stopPropagation();
+        openAdmin();
+      }
+    }, true);
+    // 已登录时点头像/昵称（官方会开 /ui/profile）也改去新后台
     const _open = window.open.bind(window);
     window.open = function(url, ...rest) {
       if (typeof url === 'string' && url.includes('loria-waline.vercel.app/ui')) {
         openAdmin();
-        return { closed: false, focus() {}, close: closeAdmin };
+        return null;
       }
       return _open(url, ...rest);
     };
+    window.addEventListener('message', (e) => {
+      if (e.origin !== ADMIN_ORIGIN) return;
+      const msg = e.data;
+      if (!msg || msg.type !== 'userInfo') return;
+      const user = msg.data || {};
+      let prev = {};
+      try { prev = JSON.parse(localStorage.getItem('WALINE_USER') || '{}'); } catch (_) {}
+      if (user.token) {
+        localStorage.setItem('WALINE_USER', JSON.stringify(user));
+        localStorage.setItem('WALINE_USER_META', JSON.stringify({
+          nick: user.display_name || '', mail: user.email || '', link: user.url || '',
+        }));
+        if (prev.token !== user.token) {
+          sessionStorage.setItem('walineLoginSynced', '1');
+          window.location.hash = 'waline';
+          window.location.reload();
+        }
+      } else if (prev.token) {
+        localStorage.removeItem('WALINE_USER');
+        window.location.reload();
+      }
+    });
     init({
       el: '#waline',
       serverURL: 'https://loria-waline.vercel.app',
@@ -404,7 +423,7 @@
   
 
   
-  <script src="/scripts/main.js?v=20261218p" defer></script>
+  <script src="/scripts/main.js?v=20261218q" defer></script>
 
   
   
