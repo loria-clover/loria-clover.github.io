@@ -2142,30 +2142,37 @@ img,video{max-width:100%}
 
 /* 评论后台站内登录弹窗 */
 
-/* v3.10 登录后头像行 + 审核组件（2026-12-18，参考 are.ink）
-   Waline 默认登录信息是面板左侧竖排头像列，与面板 margin 归零后重叠。
-   改 are.ink 做法：.wl-comment 纵排，登录信息横排一行在面板上方。 */
+/* v3.11 登录后样式照 are.ink（2026-12-18）：头像+名字横排，名字后文字
+   「管理后台 / 退出」（隐藏 Waline 头像角上的退出 X，由模板脚本代点）；
+   回复框 × 隐藏换提交旁「取消」；编辑/删除/审核收进「···」菜单。 */
 .post-comments .wl-comment{display:flex;flex-direction:column;align-items:stretch}
 .post-comments .wl-login-info{display:flex;flex-direction:row;align-items:center;gap:10px;max-width:none;margin:0 0 12px;text-align:left}
-.post-comments .wl-login-info .wl-avatar{position:relative;width:30px;height:30px;margin:0;border:0;flex:none}
-.post-comments .wl-login-info .wl-avatar img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
-.post-comments .wl-login-info .wl-login-nick{display:inline;color:var(--ink);font-size:14.5px;font-weight:700;word-break:normal}
-.post-comments .wl-login-info .wl-logout-btn{color:var(--ink-soft);font-size:12.5px}
-.post-comments .wl-login-info .wl-logout-btn:hover{color:var(--accent)}
+.post-comments .wl-login-info .wl-avatar{position:relative;width:28px;height:28px;margin:0;border:0;flex:none}
+.post-comments .wl-login-info .wl-avatar img{width:28px;height:28px;border-radius:50%;object-fit:cover;display:block}
+.post-comments .wl-login-info .wl-logout-btn{display:none}
+.post-comments .wl-login-info>.wl-login-nick{margin:0;color:var(--ink);font-size:14.5px;font-weight:700;word-break:normal}
+.post-comments .wl-login-actions{display:inline-flex;align-items:center;gap:4px;margin-inline-start:2px}
+.post-comments .wl-login-actions :is(a,button){padding:2px 6px;border:0;border-radius:6px;background:none;font:inherit;font-size:12.5px;color:var(--ink-soft);cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s}
+.post-comments .wl-login-actions :is(a,button):hover{background:var(--paper-2);color:var(--accent)}
 .post-comments .wl-comment .wl-panel{margin:0 0 var(--space-5);width:auto}
-/* 审核组件：小胶囊分段，弱化不抢正文，当前状态绿底 */
-.post-comments .wl-admin-actions{margin:6px 0 2px;text-align:right;font-size:12px}
-.post-comments .wl-comment-status{display:inline-flex;gap:2px;margin:0;padding:2px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:999px}
-.post-comments .wl-comment-status .wl-btn{border:0;border-radius:999px;background:transparent;color:var(--ink-soft);font-size:12px;line-height:1.5;padding:2px 12px;box-shadow:none}
-.post-comments .wl-comment-status .wl-btn:first-child,.post-comments .wl-comment-status .wl-btn:last-child{border:0;border-radius:999px}
-.post-comments .wl-comment-status .wl-btn:hover{color:var(--accent);border-color:transparent}
-.post-comments .wl-comment-status .wl-btn:disabled,.post-comments .wl-comment-status .wl-btn[disabled]{background:#4a7c59;color:#faf6ee;cursor:default;opacity:1}
-html[data-theme="dark"] .post-comments .wl-comment-status .wl-btn:disabled{background:#38634a;color:#eef3e9}
-/* 回复框：头像行与关闭按钮对齐，关闭钮落在面板右上角内 */
-.post-comments .wl-reply-wrapper{position:relative;margin:14px 0 6px}
-.post-comments .wl-reply-wrapper .wl-login-info{padding-right:40px}
+.post-comments .wl-reply-wrapper{margin:14px 0 6px}
 .post-comments .wl-reply-wrapper .wl-panel{margin-bottom:0}
-.post-comments .wl-close{position:absolute;top:44px;inset-inline-end:8px;z-index:3;width:28px;height:28px;padding:0;display:grid;place-items:center;border:1px solid var(--line-soft);border-radius:50%;background:var(--paper-2);line-height:1;cursor:pointer}
-.post-comments .wl-close-icon{color:var(--ink-soft);width:14px;height:14px}
-.post-comments .wl-close:hover{border-color:var(--accent)}
-.post-comments .wl-close:hover .wl-close-icon{color:var(--accent)}
+.post-comments .wl-close{display:none}
+.post-comments .wl-comment-actions :is(.wl-edit,.wl-delete){display:none}
+.post-comments .wl-admin-actions{display:none}
+.post-comments .wl-comment-actions{position:relative}
+.post-comments .wl-card .wl-head{display:flow-root;overflow:visible}
+.post-comments .wl-more{display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:0;border:0;background:none;color:var(--ink-soft);cursor:pointer}
+.post-comments .wl-more svg{width:15px;height:15px}
+.post-comments .wl-more:hover,.post-comments .wl-more[aria-expanded="true"]{color:var(--accent)}
+.post-comments .wl-more-menu{position:absolute;top:calc(100% + 8px);right:-6px;z-index:20;width:196px;padding:6px;border:1px solid var(--line-soft);border-radius:10px;background:var(--paper);box-shadow:0 20px 44px -20px rgba(60,50,30,.35);opacity:0;visibility:hidden;transform:translateY(-4px) scale(.98);transform-origin:top right;transition:opacity .16s,transform .24s,visibility 0s .24s}
+.post-comments .wl-more-menu.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .24s,visibility 0s}
+.post-comments .wl-comment-actions .wl-more-menu .wl-more-item{box-sizing:border-box;display:flex;align-items:center;width:100%;min-height:34px;margin:0;padding:0 10px;border:0;border-radius:6px;background:none;font:inherit;font-size:13.5px;line-height:1;color:var(--ink);cursor:pointer;text-align:left}
+.post-comments .wl-comment-actions .wl-more-menu .wl-more-item:hover{background:var(--paper-2);color:var(--accent)}
+.post-comments .wl-comment-actions .wl-more-menu .wl-more-item--danger:hover{color:#c0392b}
+.post-comments .wl-more-menu .wl-more-label{margin:6px 0 0;padding:8px 10px 6px;border-top:1px solid var(--line-soft);font-size:11px;font-weight:600;line-height:1.4;letter-spacing:.12em;color:var(--ink-soft)}
+.post-comments .wl-more-menu .wl-more-seg{display:flex;gap:2px;margin:0 4px 4px;padding:2px;border:1px solid var(--line-soft);border-radius:999px}
+.post-comments .wl-comment-actions .wl-more-menu .wl-more-seg button{box-sizing:border-box;flex:1;justify-content:center;min-height:26px;margin:0;padding:0 6px;border:0;border-radius:999px;background:none;font:inherit;font-size:12px;line-height:1;color:var(--ink-soft);white-space:nowrap;cursor:pointer}
+.post-comments .wl-comment-actions .wl-more-menu .wl-more-seg button:hover{color:var(--accent)}
+.post-comments .wl-comment-actions .wl-more-menu .wl-more-seg button[aria-checked="true"]{background:#4a7c59;color:#faf6ee;font-weight:600;cursor:default}
+html[data-theme="dark"] .post-comments .wl-comment-actions .wl-more-menu .wl-more-seg button[aria-checked="true"]{background:#38634a;color:#eef3e9}
