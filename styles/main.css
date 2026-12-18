@@ -2176,3 +2176,95 @@ img,video{max-width:100%}
 .post-comments .wl-comment-actions .wl-more-menu .wl-more-seg button:hover{color:var(--accent)}
 .post-comments .wl-comment-actions .wl-more-menu .wl-more-seg button[aria-checked="true"]{background:#4a7c59;color:#faf6ee;font-weight:600;cursor:default}
 html[data-theme="dark"] .post-comments .wl-comment-actions .wl-more-menu .wl-more-seg button[aria-checked="true"]{background:#38634a;color:#eef3e9}
+
+/* ---------- 每日升级专属版式 ---------- */
+:root{--up-green:#2f6b45;--up-green-soft:#e7f0e4;--up-track:#e3eadf}
+html[data-theme="dark"]{--up-green:#8fbc9c;--up-green-soft:#26332a;--up-track:#33413a}
+.up-issue{margin:var(--space-5) 0 var(--space-6)}
+.up-masthead-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.up-brand{font-family:-apple-system,"PingFang SC",sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;color:var(--up-green)}
+.up-masthead-date{font-family:var(--font-mono);font-size:13px;color:var(--ink-soft)}
+.up-title{font-size:34px;line-height:1.35;margin:22px 0 12px;font-weight:700;letter-spacing:0;text-wrap:balance}
+.up-dek{font-size:16.5px;line-height:1.8;color:var(--ink-2);margin:0 0 18px}
+.up-masthead-meta{display:flex;flex-wrap:wrap;gap:8px;font-family:-apple-system,"PingFang SC",sans-serif;font-size:12.5px;color:var(--ink-2)}
+.up-masthead-meta span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--paper-2)}
+.up-cover{margin:22px 0 0;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.up-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.up-body{font-size:16.5px;line-height:1.85}
+.up-intro{margin:26px 0 8px;color:var(--ink-2)}
+.up-tldr{background:var(--up-green-soft);border-radius:14px;padding:18px 20px;margin:18px 0 26px}
+.up-tldr b{color:var(--up-green);font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;letter-spacing:.1em}
+.up-tldr p{margin:6px 0 0}
+.up-index{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 30px}
+.up-index a{display:block;text-decoration:none;border:1px solid var(--line-soft);border-radius:12px;padding:12px;background:var(--paper-2);color:var(--ink)}
+.up-index a:hover{border-color:var(--up-green)}
+.up-index .n{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.up-index .s{display:block;font-size:24px;font-weight:800;color:var(--up-green);line-height:1.2;font-family:-apple-system,"PingFang SC",sans-serif}
+.up-index .t{display:block;font-size:12.5px;line-height:1.5;color:var(--ink-2);margin-top:4px}
+.up-item{position:relative;border:1px solid var(--line-soft);border-radius:18px;padding:26px 26px 22px;margin:0 0 22px;background:var(--paper);scroll-margin-top:24px}
+.up-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.up-kicker{font-family:-apple-system,"PingFang SC",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--up-green);margin:0 0 8px}
+.up-item h2{font-size:23px;line-height:1.45;margin:0;font-weight:700}
+.up-score{text-align:right;flex:none}
+.up-score b{font-size:42px;line-height:1;color:var(--up-green);font-family:-apple-system,"PingFang SC",sans-serif;font-weight:800}
+.up-score span{display:block;font-size:12px;color:var(--ink-soft);margin-top:4px}
+.up-rank{position:absolute;top:14px;right:96px;font-size:64px;font-weight:800;color:var(--up-green-soft);line-height:1;font-family:-apple-system,sans-serif;pointer-events:none}
+.up-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.up-linkcard{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper-2);color:var(--ink);font-size:14px}
+.up-linkcard:hover{border-color:var(--up-green);color:var(--up-green)}
+.up-linkcard small{color:var(--ink-soft);font-family:var(--font-mono);font-size:12px}
+.up-fields{margin-top:10px}
+.up-field{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.up-field dt{font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;font-weight:700;color:var(--up-green);padding-top:3px}
+.up-field dd{margin:0}
+.up-field code{font-size:13.5px;background:var(--code-bg);padding:2px 6px;border-radius:6px;word-break:break-all}
+.up-bars{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-top:16px;background:var(--paper-2);border-radius:12px;padding:16px 18px}
+.up-bar{display:flex;align-items:center;gap:10px;font-size:13px;font-family:-apple-system,"PingFang SC",sans-serif}
+.up-bar .lb{width:34px;color:var(--ink-2)}
+.up-bar .tr{flex:1;background:var(--up-track);border-radius:999px;height:9px}
+.up-bar .fl{display:block;background:var(--up-green);border-radius:999px;height:9px}
+.up-bar .vl{width:48px;text-align:right;color:var(--ink-2)}
+.up-bar .vl b{color:var(--ink)}
+.up-outro{text-align:center;color:var(--ink-2);margin:34px 0 8px}
+.up-list-head{margin:var(--space-5) 0 26px}
+.up-issue-card{display:grid;grid-template-columns:280px 1fr;gap:0;border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--paper);margin-bottom:20px}
+.up-issue-card:hover{border-color:var(--up-green)}
+.up-issue-card img{width:100%;height:100%;object-fit:cover;display:block;min-height:190px}
+.up-issue-card-body{padding:22px 24px}
+.up-issue-card h2{margin:8px 0;font-size:23px;line-height:1.45}
+.up-issue-card p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.75}
+.up-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-family:-apple-system,"PingFang SC",sans-serif;font-size:12.5px}
+.up-chips span{background:var(--up-green-soft);color:var(--up-green);border-radius:999px;padding:4px 11px;font-weight:600}
+.up-weekly{border:1px dashed var(--line);border-radius:18px;padding:22px 24px;background:var(--paper-2)}
+.up-weekly h2{margin:0 0 8px;font-size:20px}
+.up-weekly p{margin:0;color:var(--ink-2);line-height:1.8}
+@media(max-width:640px){
+ .up-title{font-size:27px}
+ .up-index{grid-template-columns:repeat(5,minmax(104px,1fr));overflow-x:auto;padding-bottom:6px}
+ .up-item{padding:20px 18px 18px;border-radius:16px}
+ .up-item h2{font-size:20px}
+ .up-score b{font-size:34px}
+ .up-rank{display:none}
+ .up-field{grid-template-columns:1fr;gap:4px}
+ .up-bars{grid-template-columns:1fr}
+ .up-issue-card{grid-template-columns:1fr}
+ .up-issue-card img{aspect-ratio:16/9;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.up-index a,.up-linkcard{transition:none}}
+.up-rule{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;color:var(--ink-2)}
+.up-rule span{border:1px solid var(--line-soft);background:var(--paper-2);border-radius:10px;padding:8px 12px}
+.up-rule b{color:var(--up-green);margin-right:6px}
+.up-rule .up-rule-total{background:var(--up-green);color:#fff;border-color:var(--up-green);font-weight:700}
+.up-section-title{font-size:15px;font-family:-apple-system,"PingFang SC",sans-serif;font-weight:700;letter-spacing:.1em;color:var(--up-green);margin:34px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
+.up-read{display:inline-block;margin-top:18px;background:var(--up-green);color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;font-size:14px;font-weight:700;border-radius:999px;padding:9px 20px}
+.up-archive{border:1px solid var(--line-soft);border-radius:16px;overflow:hidden;background:var(--paper)}
+.up-archive-row{display:flex;align-items:center;gap:16px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.up-archive-row:hover{background:var(--paper-2)}
+.up-archive-no{font-family:-apple-system,"PingFang SC",sans-serif;font-weight:700;color:var(--up-green);flex:none}
+.up-archive-main{flex:1;display:flex;flex-direction:column;gap:3px}
+.up-archive-main small{color:var(--ink-soft);font-size:13px}
+.up-archive-score{font-size:26px;font-weight:800;color:var(--up-green);font-family:-apple-system,sans-serif}
+.up-archive-empty{margin:0;padding:14px 20px;border-top:1px dashed var(--line-soft);color:var(--ink-soft);font-size:14px}
+.up-weekly{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.up-weekly-badge{flex:none;background:var(--up-green-soft);color:var(--up-green);font-family:-apple-system,"PingFang SC",sans-serif;font-weight:700;font-size:13px;border-radius:999px;padding:8px 16px}
+@media(max-width:640px){.up-weekly{flex-direction:column;align-items:flex-start}}
