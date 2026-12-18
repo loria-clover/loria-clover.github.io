@@ -2081,3 +2081,20 @@ img,video{max-width:100%}
   .post-comments .wl-quote .wl-quote .wl-quote{margin-left:-30px;padding-left:8px}
   .post-comments .wl-quote .wl-card-item{gap:7px;padding:9px 0 2px}
 }
+
+/* ---------- v3.6 表单 label/虚线修复（2026-12-18 紧急）----------
+   Waline 三栏文案在 label 里（input 无 placeholder），v3.4 隐藏 label 误伤。
+   恢复 label 并按 placeholder 样式排：同色同字号左对齐。
+   虚线来自 .wl-header-item:not(:last-child) 高特异性规则，逐条覆盖。 */
+.post-comments .wl-header{border-bottom:1px solid var(--line-soft)}
+.post-comments .wl-header-item:not(:last-child){border-bottom:1px solid var(--line-soft)}
+.post-comments .wl-header label{
+  display:flex;align-items:center;flex:none;min-width:0;
+  padding:11px 0 11px 16px;margin:0;
+  font-family:var(--font-body);font-size:15.5px;line-height:1.7;
+  color:var(--ink-soft);text-align:left;white-space:nowrap;letter-spacing:0;
+}
+.post-comments .wl-header input{padding-left:8px}
+@media (max-width:640px){
+  .post-comments .wl-header label{padding:10px 0 10px 16px}
+}
