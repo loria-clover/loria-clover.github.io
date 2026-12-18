@@ -2114,3 +2114,22 @@ img,video{max-width:100%}
 .post-comments :focus-visible{outline:none}
 .post-comments input:focus,.post-comments textarea:focus{outline:none !important;box-shadow:none !important;border-color:var(--line)}
 .post-comments .wl-header input,.post-comments .wl-editor textarea{border:0;background:transparent}
+
+/* v3.9 评论表单重复边框修复（2026-12-18 Eliauk PC截图）
+   PC三栏横排时 .wl-header 底边框与前两栏 .wl-header-item 底边框叠加显粗。
+   PC：栏底边框全去掉，只留 header 一条发丝线；竖分隔只一条。
+   手机纵排：栏间各一条，末栏靠 header 底边框与内容框分隔，不叠加。
+   内容框本身无边框，避免与 header 线重复。 */
+.post-comments .wl-editor,.post-comments .wl-editor textarea{border:0 !important}
+.post-comments .wl-header{border-bottom:1px solid var(--line-soft)}
+@media (min-width:641px){
+  .post-comments .wl-header-item,
+  .post-comments .wl-header-item:not(:last-child){border-bottom:0 !important}
+  .post-comments .wl-header-item{border-right:1px solid var(--line-soft)}
+  .post-comments .wl-header-item:last-child{border-right:0}
+}
+@media (max-width:640px){
+  .post-comments .wl-header-item{border-right:0}
+  .post-comments .wl-header-item:not(:last-child){border-bottom:1px solid var(--line-soft)}
+  .post-comments .wl-header-item:last-child{border-bottom:0}
+}
