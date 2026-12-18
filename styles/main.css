@@ -1624,3 +1624,284 @@ html[data-theme="dark"] .post-comments .wl-btn.primary{background:#38634a;border
   .post-comments .wl-content{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.post-comments .wl-btn{transition:none}}
+
+/* =====================================================================
+ * loria-clover 🍀 v3 层（2026-12-18 顶栏/目录/页脚重构）
+ * 只追加覆盖，不删旧层。暖纸 #faf6ee · 墨 #33302a · 四叶草 #4a7c59
+ * 发丝线、克制；给人类博主看：整齐优先。
+ * ===================================================================== */
+
+/* ---------- v3-0 容器：正文列 820，页眉/页脚/文章页放宽到 1080 对齐 ---------- */
+.site-header-inner,.footer-inner{max-width:1080px}
+body.is-post main.container{max-width:1080px}
+img,video{max-width:100%}
+
+/* ---------- v3-1 顶栏：PC 一行（左品牌 / 右导航+搜索+主题） ---------- */
+.site-header{padding:20px 0 18px;margin-bottom:40px;border-bottom:1px solid var(--line-soft);position:relative}
+.site-header-inner{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;text-align:left}
+.site-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 1 auto;color:var(--ink)}
+.site-brand:hover{color:var(--ink)}
+.brand-avatar{width:44px;height:44px;flex:none}
+.site-brand-image{max-height:48px;margin:0}
+.brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.site-brand-text{font-size:23px;font-weight:700;letter-spacing:.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-subtitle{font-size:12.5px;letter-spacing:.04em;color:var(--ink-soft);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+.site-header-right{display:flex;align-items:center;gap:14px;flex:none;min-width:0}
+.nav-panel{display:block}
+.nav-panel-subtitle{display:none}
+.site-nav{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:2px;margin:0;max-width:none}
+.site-nav a{flex:none;padding:7px 12px;font-size:15px;line-height:1.5;letter-spacing:.02em;color:var(--ink-2);border:1px solid transparent;border-radius:999px;white-space:nowrap}
+.site-nav a:hover{background:var(--accent-soft);color:var(--accent-2);border-bottom-color:transparent}
+.site-nav a.is-active{color:var(--accent-2);background:var(--accent-soft);border-color:var(--line-soft);font-weight:700}
+.site-controls{position:static;display:flex;align-items:center;gap:8px;flex:none}
+.site-controls .ctrl{width:36px;height:36px;flex:none}
+.site-controls .menu-toggle{display:none;flex-direction:column;align-items:center;justify-content:center;gap:4.5px}
+.burger-line{display:block;width:16px;height:1.8px;border-radius:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+.site-header.menu-open .burger-line:nth-child(1){transform:translateY(6.3px) rotate(45deg)}
+.site-header.menu-open .burger-line:nth-child(2){opacity:0}
+.site-header.menu-open .burger-line:nth-child(3){transform:translateY(-6.3px) rotate(-45deg)}
+@media (min-width:821px) and (max-width:1020px){
+  .site-header-inner{gap:16px}
+  .site-brand-text{font-size:20px}
+  .site-subtitle{max-width:190px}
+  .brand-avatar{width:38px;height:38px}
+  .site-nav a{padding:6px 9px;font-size:14.5px}
+  .site-header-right{gap:10px}
+}
+
+/* 手机顶栏：一行（左站名 / 右搜索·主题·汉堡），导航进下拉面板 */
+@media (max-width:820px){
+  .container{padding:0 20px}
+  .site-header{padding:14px 0;margin-bottom:30px}
+  .site-header-inner{gap:8px}
+  .site-brand{flex:1 1 auto;gap:9px}
+  .brand-avatar{width:35px;height:35px}
+  .site-brand-image{max-height:38px}
+  .site-brand-text{font-size:clamp(16.5px,5vw,19.5px)}
+  .site-subtitle{display:none}
+  .site-header-right{gap:8px}
+  .site-controls{gap:7px}
+  .site-controls .ctrl{width:36px;height:36px}
+  .site-controls .menu-toggle{display:inline-flex}
+  .nav-panel{
+    position:absolute;top:100%;left:0;right:0;z-index:60;
+    background:var(--paper);border-bottom:1px solid var(--line-soft);
+    box-shadow:0 18px 28px -22px rgba(51,48,42,.45);
+    padding:6px 20px 16px;
+    opacity:0;visibility:hidden;transform:translateY(-6px);
+    transition:opacity .18s ease,transform .18s ease,visibility .18s;
+  }
+  .site-header.menu-open .nav-panel{opacity:1;visibility:visible;transform:none}
+  .nav-panel-subtitle{display:block;margin:8px 4px 6px;font-size:13px;line-height:1.7;color:var(--ink-soft)}
+  .site-nav{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overflow:visible;padding:0;margin:0}
+  .site-nav a{display:block;padding:11px 4px;font-size:16px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line-soft);border-radius:0}
+  .site-nav a:last-child{border-bottom:0}
+  .site-nav a:hover{background:none;color:var(--accent-2)}
+  .site-nav a.is-active{background:none;border-color:var(--line-soft);color:var(--accent-2);font-weight:700}
+}
+
+/* ---------- v3-2 正文排版 ----------
+   决策：关掉 v2 的 text-wrap:pretty（窄屏中文会为避孤行提前换行，
+   右边缘参差）。PC 行宽 ~760px/约 44 字，两端对齐拉伸被摊得很薄，
+   用 justify + inter-ideograph 让右边缘整齐；手机一行约 20 字，
+   对齐会把字距拉出窟窿，所以手机左对齐 + line-break:strict
+   （标点禁则：句号逗号不落行首），行行排满、自然换行。 */
+.post-content{font-size:17.5px;line-height:1.85;color:var(--ink);overflow-wrap:break-word;word-break:normal}
+.post-content p,.post-content li,.memo-content p,.post-card-excerpt{text-wrap:wrap;line-break:strict}
+.post-content>*{margin-bottom:1em}
+.post-content>p{margin-bottom:1em}
+@media (min-width:821px){
+  .post-content p,.post-content li{text-align:justify;text-justify:inter-ideograph}
+  .post-content blockquote p,.post-content .post-tldr p,.post-content .post-tldr li{text-align:left}
+}
+.post-content h2{margin-top:1.9em}
+.post-content h3{margin-top:1.6em}
+.post-content h2:first-child,.post-content h3:first-child{margin-top:0}
+@media (max-width:820px){
+  .post-content{font-size:17px;line-height:1.85}
+  .post-content p,.post-content li{text-align:left}
+}
+
+/* ---------- v3-3 文章页布局：正文列 ≤760 + 右侧 sticky 目录（≥1100） ---------- */
+.post-detail{margin:6px 0 8px}
+.post-layout{display:block}
+.post-main{max-width:760px;margin:0 auto;min-width:0}
+.post-header{text-align:left;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line-soft)}
+.post-title{font-size:33px;line-height:1.45;margin:0 0 14px}
+.post-meta{justify-content:flex-start;gap:6px 18px;font-size:13px}
+.post-feature{margin:0 0 30px;border-radius:10px}
+.post-footer{border-top:1px solid var(--line-soft)}
+@media (max-width:820px){
+  .post-title{font-size:27px}
+  .post-header{margin-bottom:22px;padding-bottom:16px}
+  .post-feature{margin-bottom:24px}
+}
+@media (min-width:1100px){
+  .post-layout{display:grid;grid-template-columns:minmax(0,760px) 220px;gap:48px;justify-content:center;align-items:start}
+  .post-main{margin:0}
+  .post-toc-mobile{display:none}
+}
+
+/* 桌面目录：发丝线侧栏，不要卡片盒子 */
+.post-toc{display:none}
+@media (min-width:1100px){
+  .post-toc{
+    display:block;position:sticky;top:28px;
+    max-height:calc(100vh - 56px);overflow-y:auto;overscroll-behavior:contain;
+    margin:6px 0 0;padding:2px 0 2px 18px;
+    background:none;border:0;border-left:1px solid var(--line-soft);border-radius:0;
+    font-size:14px;scrollbar-width:thin;
+  }
+  .post-toc.is-collapsed .post-toc-body{display:none}
+}
+.post-toc-title{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--ink-2);margin:0 0 10px;cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center}
+.post-toc-title::after{content:"−";font-size:15px;color:var(--ink-soft)}
+.post-toc.is-collapsed .post-toc-title::after{content:"+"}
+.post-toc ol,.post-toc ul,.post-toc-mobile ol,.post-toc-mobile ul{list-style:none;padding:0;margin:0}
+.post-toc li,.post-toc-mobile li{margin:0;line-height:1.55}
+.post-toc li li,.post-toc-mobile li li{padding-left:14px}
+.post-toc a,.post-toc-mobile a{display:block;padding:4px 0;color:var(--ink-2);font-size:14px;border:0;overflow-wrap:break-word}
+.post-toc a:hover,.post-toc-mobile a:hover{color:var(--accent-2)}
+.post-toc a.is-active,.post-toc-mobile a.is-active{color:var(--accent-2);font-weight:700}
+
+/* 手机/窄屏目录：折叠 details，默认收起不占正文 */
+.post-toc-mobile{
+  margin:0 0 26px;padding:0 16px;
+  background:var(--paper-2);border:1px solid var(--line-soft);border-radius:10px;
+}
+.post-toc-mobile-summary{
+  cursor:pointer;list-style:none;padding:12px 0;
+  font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--ink-2);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.post-toc-mobile-summary::-webkit-details-marker{display:none}
+.post-toc-mobile-summary::after{content:"+";font-size:16px;font-weight:400;color:var(--ink-soft)}
+.post-toc-mobile[open] .post-toc-mobile-summary::after{content:"−"}
+.post-toc-mobile[open]{padding-bottom:12px}
+.post-toc-mobile .post-toc-body{border-top:1px solid var(--line-soft);padding-top:8px}
+.post-toc-mobile a{padding:6px 0;font-size:15px}
+
+/* ---------- v3-4 TL;DR（内容组在正文开头放 <div class="post-tldr">） ----------
+   推荐结构：<div class="post-tldr"><p class="post-tldr-title">先说结论</p><p>…</p></div>
+   也兼容无标题、纯段落/列表、段首 <strong> 当小标题。 */
+.post-content .post-tldr{
+  background:var(--paper-2);border:1px solid var(--line-soft);border-left:3px solid var(--accent);
+  border-radius:0 10px 10px 0;padding:16px 20px 14px;margin:0 0 30px;
+  font-size:16px;line-height:1.85;color:var(--ink-2);
+}
+.post-content .post-tldr p{margin:0 0 .55em;text-align:left}
+.post-content .post-tldr p:last-child{margin-bottom:0}
+.post-content .post-tldr ul,.post-content .post-tldr ol{margin:.2em 0 .4em;padding-left:1.3em}
+.post-content .post-tldr li{margin:.25em 0;text-align:left}
+.post-content .post-tldr .post-tldr-title,.post-content .post-tldr .tldr-label,
+.post-content .post-tldr h2,.post-content .post-tldr h3,.post-content .post-tldr h4{
+  font-size:13.5px;font-weight:700;letter-spacing:.1em;color:var(--accent-2);
+  margin:0 0 8px;padding:0;border:0;line-height:1.6;
+}
+.post-content .post-tldr h2::before,.post-content .post-tldr h3::before{content:""}
+.post-content .post-tldr>p:first-child>strong:first-child{color:var(--accent-2)}
+.post-content .post-tldr a{color:var(--accent-2)}
+@media (max-width:820px){
+  .post-content .post-tldr{padding:14px 16px 12px;font-size:15.5px;margin-bottom:26px}
+}
+
+/* ---------- v3-5 页脚：三段（品牌+社交 / 导航行 / 版权小字） ---------- */
+.site-footer{margin:76px 0 0;padding:0;border-top:1px solid var(--line-soft);text-align:left;color:var(--ink-soft);font-size:14px;letter-spacing:0;line-height:1.8}
+.footer-inner{padding-top:36px;padding-bottom:34px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px 40px;flex-wrap:wrap}
+.footer-brand{min-width:0;max-width:560px}
+.footer-image{max-height:56px;width:auto;margin:0 0 12px}
+.footer-site-name{font-size:20px;font-weight:700;letter-spacing:.02em;color:var(--ink);line-height:1.4}
+.footer-site-name:hover{color:var(--accent-2)}
+.site-footer .footer-slogan{margin:6px 0 0;font-size:14px;letter-spacing:0;color:var(--ink-2);line-height:1.8}
+.footer-social{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.footer-social a{
+  padding:5px 15px;border:1px solid var(--line-soft);border-radius:999px;
+  background:var(--paper-2);color:var(--ink-2);font-size:13.5px;line-height:1.6;white-space:nowrap;
+}
+.footer-social a:hover{border-color:var(--accent);color:var(--accent-2);background:var(--accent-soft)}
+.footer-nav{
+  display:flex;flex-wrap:wrap;gap:6px 26px;
+  margin-top:28px;padding-top:20px;border-top:1px solid var(--line-soft);
+}
+.footer-nav a{color:var(--ink-2);font-size:14.5px;padding:2px 0;border-bottom:1px solid transparent}
+.footer-nav a:hover{color:var(--accent-2);border-bottom-color:var(--accent)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:baseline;gap:4px 32px;flex-wrap:wrap;
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft);
+  font-size:12.5px;color:var(--ink-soft);line-height:1.9;
+}
+.site-footer .footer-bottom p{margin:0}
+.footer-bottom a{color:var(--ink-soft);border-bottom:1px solid transparent}
+.footer-bottom a:hover{color:var(--accent-2);border-bottom-color:var(--accent)}
+@media (max-width:820px){
+  .site-footer{margin-top:60px;text-align:center}
+  .footer-inner{padding-top:30px;padding-bottom:30px}
+  .footer-top{flex-direction:column;align-items:center;gap:18px}
+  .footer-brand{max-width:100%}
+  .footer-image{margin-left:auto;margin-right:auto}
+  .footer-social{justify-content:center;padding-top:0}
+  .footer-nav{justify-content:center;gap:6px 20px;margin-top:24px}
+  .footer-bottom{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+}
+
+/* ---------- v3-6 评论（Waline）紧凑化：嵌套缩进/按钮/字数统计/头像昵称 ---------- */
+.post-comments #waline{--waline-font-size:15.5px;--waline-avatar-size:38px;--waline-m-avatar-size:32px}
+/* 嵌套回复：缩进大幅减小，左边线保留，深层也不吃宽度 */
+.post-comments .wl-quote{border-left:1px solid var(--line-soft);margin-left:8px;padding-left:12px}
+.post-comments .wl-quote .wl-quote{margin-left:6px;padding-left:10px}
+.post-comments .wl-quote .wl-card-item:last-child{border-bottom:0}
+/* 头像与昵称协调：顶对齐、基线齐、meta 可换行不挤 */
+.post-comments .wl-card-item{display:flex;gap:12px;align-items:flex-start;padding:16px 0}
+.post-comments .wl-card{flex:1 1 auto;min-width:0;padding:0}
+.post-comments .wl-avatar{flex:none}
+.post-comments .wl-avatar img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.post-comments .wl-head,.post-comments .wl-meta-head{display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;line-height:1.55}
+.post-comments .wl-nick{font-size:15px;line-height:1.55}
+.post-comments .wl-time{font-size:12.5px;white-space:nowrap}
+.post-comments .wl-badge{line-height:1.6;white-space:nowrap}
+.post-comments .wl-content{font-size:15.5px;line-height:1.85;padding:3px 0 0;overflow-wrap:break-word}
+.post-comments .wl-content p{margin:0 0 .55em;text-wrap:wrap}
+.post-comments .wl-meta-foot,.post-comments .wl-comment-actions{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:4px}
+/* 输入区工具栏：字数统计不被按钮挤压，窄了就整行换行靠右 */
+.post-comments .wl-footer{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:6px 12px;padding:8px 12px;border-top:1px solid var(--line-soft);
+}
+.post-comments .wl-footer>*{min-width:0}
+.post-comments .wl-actions{display:flex;align-items:center;gap:2px;flex:0 1 auto}
+.post-comments .wl-info{
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;
+  gap:6px 10px;margin-left:auto;flex:0 1 auto;
+}
+.post-comments .wl-word-count{
+  white-space:nowrap;flex:0 0 auto;font-size:12.5px;color:var(--ink-soft);line-height:1.6;
+}
+/* 登录/提交按钮缩小 */
+.post-comments .wl-btn{
+  font-size:13.5px;line-height:1.6;padding:4px 14px;min-height:0;
+  white-space:nowrap;flex:0 0 auto;border-radius:999px;
+}
+.post-comments .wl-editor{min-height:88px;padding:12px 16px;font-size:16px}
+.post-comments .wl-count{font-size:15px}
+@media (max-width:640px){
+  .post-comments #waline{--waline-avatar-size:32px}
+  .post-comments .wl-card-item{gap:10px;padding:14px 0}
+  .post-comments .wl-avatar img{width:32px;height:32px}
+  .post-comments .wl-quote{margin-left:2px;padding-left:9px}
+  .post-comments .wl-quote .wl-quote{margin-left:2px;padding-left:8px}
+  .post-comments .wl-content{font-size:15px}
+  .post-comments .wl-footer{padding:8px 10px}
+  .post-comments .wl-btn{font-size:13px;padding:4px 13px}
+  .post-comments .wl-word-count{font-size:12px}
+}
+
+/* ---------- v3-7 打印 / 动效 ---------- */
+@media print{
+  .nav-panel,.menu-toggle,.post-toc,.post-toc-mobile{display:none !important}
+  .post-layout{display:block}
+  .post-main{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .nav-panel,.burger-line{transition:none}
+}

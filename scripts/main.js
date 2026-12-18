@@ -161,39 +161,90 @@
     });
   }
 
-  /* ---------- 5. TOC 折叠 + 滚动激活 ---------- */
+  /* ---------- 5. TOC 折叠 + 滚动激活（桌面侧栏 + 手机 details 两份目录同步高亮） ---------- */
   function initToc() {
     if (!cfg.showToc) return;
-    var toc = document.querySelector('.post-toc');
-    if (!toc) return;
-    var titleEl = toc.querySelector('.post-toc-title');
-    if (titleEl) {
-      titleEl.addEventListener('click', function () {
-        toc.classList.toggle('is-collapsed');
-      });
+    var tocs = document.querySelectorAll('.post-toc, .post-toc-mobile');
+    if (!tocs.length) return;
+    // 桌面侧栏标题点击折叠（手机端是原生 <details>，不需要 JS）
+    var aside = document.querySelector('.post-toc');
+    if (aside) {
+      var titleEl = aside.querySelector('.post-toc-title');
+      if (titleEl) {
+        titleEl.addEventListener('click', function () {
+          aside.classList.toggle('is-collapsed');
+        });
+      }
     }
-    // active 高亮
+    // active 高亮：两份目录的链接指向同一批锚点，一起标
     var article = document.querySelector('.post-content');
-    var links = toc.querySelectorAll('a[href^="#"]');
+    var links = document.querySelectorAll('.post-toc a[href^="#"], .post-toc-mobile a[href^="#"]');
     if (!article || !links.length) return;
-    var headings = Array.from(links).map(function (a) {
+    var seen = {};
+    var headings = [];
+    links.forEach(function (a) {
       var id = decodeURIComponent(a.getAttribute('href').slice(1));
-      var h = id ? document.getElementById(id) : null;
-      return { a: a, h: h };
-    }).filter(function (x) { return x.h; });
+      if (!id || seen[id]) return;
+      var h = document.getElementById(id);
+      if (!h) return;
+      seen[id] = true;
+      headings.push({ id: id, h: h });
+    });
     if (!headings.length) return;
     function onScroll() {
-      var pos = window.scrollY + 100;
-      var active = null;
+      var pos = window.scrollY + 120;
+      var activeId = null;
       for (var i = 0; i < headings.length; i++) {
-        if (headings[i].h.offsetTop <= pos) active = headings[i];
+        var top = headings[i].h.getBoundingClientRect().top + window.scrollY;
+        if (top <= pos) activeId = headings[i].id;
         else break;
       }
-      links.forEach(function (a) { a.classList.remove('is-active'); });
-      if (active) active.a.classList.add('is-active');
+      links.forEach(function (a) {
+        var id = decodeURIComponent(a.getAttribute('href').slice(1));
+        a.classList.toggle('is-active', id === activeId);
+      });
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+  }
+
+  /* ---------- 5b. 手机汉堡菜单（≤820px 下拉面板） ---------- */
+  function initMobileMenu() {
+    var header = document.getElementById('site-header');
+    var toggle = document.querySelector('[data-action="toggle-menu"]');
+    var panel = document.getElementById('nav-panel');
+    if (!header || !toggle || !panel) return;
+    function isOpen() { return header.classList.contains('menu-open'); }
+    function setOpen(open) {
+      header.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    }
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!isOpen());
+    });
+    // 点导航链接后收起
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    // 点面板外关闭
+    document.addEventListener('click', function (e) {
+      if (isOpen() && !header.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    // 拉宽到桌面时复位，避免残留展开状态
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(min-width: 821px)');
+      var onChange = function () { if (mq.matches) setOpen(false); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
   }
 
   /* ---------- 6. Memos 闪念热力图 ---------- */
@@ -416,6 +467,7 @@
     initBackToTop();
     initCodeCopy();
     initToc();
+    initMobileMenu();
     initHeatmap();
     initSearch();
     initActiveNav();
