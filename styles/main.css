@@ -2098,3 +2098,5 @@ img,video{max-width:100%}
 @media (max-width:640px){
   .post-comments .wl-header label{padding:10px 0 10px 16px}
 }
+/* v3.7 评论段落首行不缩进，行首齐平 */
+.post-comments .wl-content p,.post-comments .wl-content li{text-indent:0 !important}
