@@ -2100,3 +2100,17 @@ img,video{max-width:100%}
 }
 /* v3.7 评论段落首行不缩进，行首齐平 */
 .post-comments .wl-content p,.post-comments .wl-content li{text-indent:0 !important}
+
+/* v3.8 评论必填/去黑框/线条更细/placeholder更小（2026-12-18 Eliauk） */
+.post-comments .wl-panel{border:1px solid var(--line-soft)}
+.post-comments .wl-header{border-bottom:1px solid var(--line-soft)}
+.post-comments .wl-header-item:not(:last-child){border-bottom:1px solid var(--line-soft)}
+.post-comments .wl-editor,.post-comments .wl-header input,.post-comments textarea{outline:none !important;box-shadow:none !important}
+.post-comments .wl-panel:focus-within{border-color:var(--line);box-shadow:none}
+.post-comments .wl-header label{font-size:14px;color:var(--ink-soft)}
+.post-comments ::placeholder{font-size:14px;color:var(--ink-soft);opacity:1}
+.post-comments .wl-card{border-bottom:1px solid var(--line-soft)}
+.post-comments .wl-quote{border-left:1px solid var(--line-soft)}
+.post-comments :focus-visible{outline:none}
+.post-comments input:focus,.post-comments textarea:focus{outline:none !important;box-shadow:none !important;border-color:var(--line)}
+.post-comments .wl-header input,.post-comments .wl-editor textarea{border:0;background:transparent}
