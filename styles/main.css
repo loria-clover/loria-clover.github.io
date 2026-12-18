@@ -1957,3 +1957,32 @@ img,video{max-width:100%}
   .post-title{font-size:26px;line-height:1.5}
   .post-card-title{line-height:1.5}
 }
+
+/* ---------- v3.3 评论紧凑化（2026-12-18 Eliauk 真实截图反馈）----------
+   子评论在 DOM 里嵌在父评论内容列内，头像列重复占宽是缩进大的根源。
+   用负 margin 把 .wl-quote 拉回父头像列附近，每层正文总右移 ~12-16px。 */
+.post-comments .wl-quote{margin-left:-34px;padding-left:12px;border-left:1px solid var(--line-soft)}
+.post-comments .wl-quote .wl-quote{margin-left:-30px;padding-left:10px}
+.post-comments .wl-quote .wl-quote .wl-quote{margin-left:-28px;padding-left:10px}
+.post-comments .wl-quote .wl-card-item{gap:9px;padding:10px 0}
+.post-comments .wl-quote .wl-avatar,.post-comments .wl-quote .wl-avatar img{width:28px;height:28px}
+.post-comments .wl-quote .wl-quote .wl-avatar,.post-comments .wl-quote .wl-quote .wl-avatar img{width:24px;height:24px}
+/* 点赞/回复 icon 缩小弱化 */
+.post-comments .wl-comment-actions{display:inline-flex;align-items:center;gap:14px;float:right}
+.post-comments .wl-like,.post-comments .wl-reply,.post-comments .wl-edit,.post-comments .wl-delete{color:var(--ink-soft);font-size:12px;gap:3px;padding:2px}
+.post-comments .wl-like svg,.post-comments .wl-reply svg,.post-comments .wl-edit svg,.post-comments .wl-delete svg{width:17px;height:17px}
+.post-comments .wl-like:hover,.post-comments .wl-reply:hover,.post-comments .wl-like.active,.post-comments .wl-reply.active{color:var(--accent)}
+/* meta 标签弱化 */
+.post-comments .wl-meta-head .wl-addr,.post-comments .wl-meta-head .wl-browser,.post-comments .wl-meta-head .wl-os,
+.post-comments .wl-card .wl-addr,.post-comments .wl-card .wl-browser,.post-comments .wl-card .wl-os{font-size:11px;color:var(--ink-soft);opacity:.75}
+.post-comments .wl-content .wl-reply-to{color:var(--accent);font-weight:600}
+@media (max-width:640px){
+  .post-comments .wl-quote{margin-left:-28px;padding-left:10px}
+  .post-comments .wl-quote .wl-quote{margin-left:-26px;padding-left:10px}
+  .post-comments .wl-quote .wl-quote .wl-quote{margin-left:-26px;padding-left:10px}
+  .post-comments .wl-quote .wl-card-item{gap:8px;padding:9px 0}
+  .post-comments .wl-quote .wl-avatar,.post-comments .wl-quote .wl-avatar img{width:24px;height:24px}
+  .post-comments .wl-quote .wl-quote .wl-avatar,.post-comments .wl-quote .wl-quote .wl-avatar img{width:22px;height:22px}
+  .post-comments .wl-comment-actions{gap:12px}
+  .post-comments .wl-like svg,.post-comments .wl-reply svg{width:16px;height:16px}
+}
