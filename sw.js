@@ -1,7 +1,7 @@
 /* Loria 的小屋 service worker 🍀
    克制缓存：静态资源 cache-first，页面 network-first，离线兜底。
    不缓存评论 API（跨域请求直接放行）。 */
-const CACHE = 'loria-clover-v1';
+const CACHE = 'loria-clover-v2';
 const PRECACHE = ['/', '/offline.html', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png'];
 
@@ -36,11 +36,27 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  const isCode = /\.(css|js)$/.test(url.pathname);
+  if (isCode) {
+    // CSS/JS network-first：主题更新立即生效，离线才用缓存
+    e.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(request).then((hit) =>
       hit ||
       fetch(request).then((res) => {
-        if (res.ok && /\.(css|js|png|jpg|jpeg|webp|svg|woff2?)$/.test(url.pathname)) {
+        if (res.ok && /\.(png|jpg|jpeg|webp|svg|woff2?)$/.test(url.pathname)) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(request, copy));
         }

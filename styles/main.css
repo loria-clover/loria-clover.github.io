@@ -1905,3 +1905,25 @@ img,video{max-width:100%}
 @media (prefers-reduced-motion:reduce){
   .nav-panel,.burger-line{transition:none}
 }
+
+/* ---------- v3.1 修复层（2026-12-18 真实页面验证） ----------
+   目录唯一性/副标题唯一性/汉堡显隐用 !important 钉死，
+   防止旧层同特异性规则或缓存旧 CSS 时出现重复目录/空按钮。 */
+@media (min-width:1100px){
+  .post-layout{display:grid !important;grid-template-columns:minmax(0,760px) 220px;gap:48px;justify-content:center;align-items:start}
+  .post-toc{display:block !important;position:sticky;top:28px}
+  .post-toc-mobile{display:none !important}
+}
+@media (max-width:1099px){
+  .post-toc{display:none !important}
+  .post-layout{display:block !important}
+}
+@media (min-width:821px){
+  .site-controls .menu-toggle{display:none !important}
+  .nav-panel-subtitle{display:none !important}
+  .nav-panel{position:static !important;opacity:1 !important;visibility:visible !important;transform:none !important;box-shadow:none !important}
+}
+@media (max-width:820px){
+  .site-controls .menu-toggle{display:inline-flex !important}
+  .site-subtitle{display:none !important}
+}
