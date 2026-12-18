@@ -528,3 +528,34 @@
 
 /* loria-clover: 导航当前页高亮 */
 (function(){try{var path=location.pathname;document.querySelectorAll('.site-nav a').forEach(function(a){var href=a.getAttribute('href');if(!href)return;var norm=href.endsWith('/')?href:href+'/';if(path===href||path===norm||(href!=='/'&&path.indexOf(norm)===0))a.classList.add('is-active');});}catch(e){}})();
+
+/* loria-clover: Umami 浏览量显示（公开 share 接口，无管理员凭据） */
+(function(){
+  var siteEl=document.getElementById('umami-site-views');
+  var postEl=document.getElementById('umami-post-views');
+  if(!siteEl&&!postEl)return;
+  var BASE='https://loria-umami-amores-projects.vercel.app';
+  var WID='4bc09b0c-8600-49ba-99ee-ddcd21d36fe2';
+  var SHARE='6fa6afb05ef51077';
+  function fmt(n){return Number(n||0).toLocaleString('zh-CN');}
+  fetch(BASE+'/api/share/'+SHARE).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.token)return;
+    var headers={'x-umami-share-token':d.token,'x-umami-share-context':d.shareId||SHARE};
+    var end=Date.now();
+    function stats(path){
+      var url=BASE+'/api/websites/'+WID+'/stats?startAt=0&endAt='+end+(path?'&path='+encodeURIComponent(path):'');
+      return fetch(url,{headers:headers}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+    }
+    if(siteEl)stats(null).then(function(s){
+      if(!s)return;
+      siteEl.querySelector('[data-umami-pv]').textContent=fmt(s.pageviews);
+      siteEl.querySelector('[data-umami-uv]').textContent=fmt(s.visitors);
+      siteEl.hidden=false;
+    });
+    if(postEl)stats(location.pathname).then(function(s){
+      if(!s)return;
+      postEl.querySelector('[data-umami-post-pv]').textContent=fmt(s.pageviews);
+      postEl.hidden=false;
+    });
+  }).catch(function(){});
+})();

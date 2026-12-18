@@ -2133,3 +2133,8 @@ img,video{max-width:100%}
   .post-comments .wl-header-item:not(:last-child){border-bottom:1px solid var(--line-soft)}
   .post-comments .wl-header-item:last-child{border-bottom:0}
 }
+
+/* Umami 浏览量（footer/文章页，加载成功才显示） */
+.footer-views{font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em;white-space:nowrap}
+.footer-views span{color:var(--ink-2);font-variant-numeric:tabular-nums}
+#umami-post-views span{font-variant-numeric:tabular-nums}
