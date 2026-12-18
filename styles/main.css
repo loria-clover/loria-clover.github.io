@@ -2042,3 +2042,42 @@ img,video{max-width:100%}
   .post-comments .wl-reaction-img{width:32px;height:32px}
   .post-comments .wl-reaction-list{gap:12px}
 }
+
+/* ---------- v3.5 评论正文排版 + 缩进再收（2026-12-18 Eliauk 截图反馈）----------
+   回复正文行首参差/像居中拉扯：全局 p{text-wrap:pretty} 与 Waline
+   a{display:inline-block}、hyphens:auto 共同污染。评论区独立排版：
+   左对齐、text-wrap:wrap、字距归零，关掉 justify/balance/pretty 继承。
+   缩进每层总右移目标：手机 ~10px / PC ~12px。 */
+.post-comments #waline,.post-comments .wl-cards,.post-comments .wl-card{text-align:left}
+.post-comments .wl-content{
+  font-size:15px;line-height:1.75;letter-spacing:0;text-align:left;
+  text-wrap:wrap;hyphens:none;word-break:normal;overflow-wrap:break-word;
+  padding:2px 0 0;margin-bottom:2px;
+}
+.post-comments .wl-content p,.post-comments .wl-content li{
+  font-size:15px;line-height:1.75;letter-spacing:0;text-align:left;
+  text-wrap:wrap;text-justify:auto;margin:0 0 .5em;
+}
+.post-comments .wl-content p:last-child{margin-bottom:0}
+.post-comments .wl-content a{display:inline}
+.post-comments .wl-content img{vertical-align:-.18em}
+.post-comments .wl-content .wl-emoji{height:1.25em;width:auto;vertical-align:-.22em}
+/* 卡片间距/分隔/meta 整齐 */
+.post-comments .wl-card-item{padding:14px 0}
+.post-comments .wl-quote .wl-card-item{padding:10px 0 2px}
+.post-comments .wl-card{border-bottom:0}
+.post-comments .wl-meta{margin-top:2px;line-height:1.6}
+.post-comments .wl-meta>*{margin-right:6px}
+/* 缩进再小：负 margin 加深，padding 收窄 */
+.post-comments .wl-quote{margin-left:-38px;padding-left:10px}
+.post-comments .wl-quote .wl-quote{margin-left:-34px;padding-left:9px}
+.post-comments .wl-quote .wl-quote .wl-quote{margin-left:-32px;padding-left:9px}
+.post-comments .wl-quote .wl-card-item{gap:8px}
+@media (max-width:640px){
+  .post-comments .wl-content,.post-comments .wl-content p,.post-comments .wl-content li{font-size:15px;line-height:1.75}
+  .post-comments .wl-card-item{padding:12px 0}
+  .post-comments .wl-quote{margin-left:-33px;padding-left:9px}
+  .post-comments .wl-quote .wl-quote{margin-left:-30px;padding-left:8px}
+  .post-comments .wl-quote .wl-quote .wl-quote{margin-left:-30px;padding-left:8px}
+  .post-comments .wl-quote .wl-card-item{gap:7px;padding:9px 0 2px}
+}
