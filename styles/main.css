@@ -2141,3 +2141,23 @@ img,video{max-width:100%}
 
 
 /* 评论后台站内登录弹窗 */
+
+/* v3.10 登录后头像行 + 审核组件（2026-12-18，参考 are.ink）
+   Waline 默认登录信息是面板左侧竖排头像列，与面板 margin 归零后重叠。
+   改 are.ink 做法：.wl-comment 纵排，登录信息横排一行在面板上方。 */
+.post-comments .wl-comment{display:flex;flex-direction:column;align-items:stretch}
+.post-comments .wl-login-info{display:flex;flex-direction:row;align-items:center;gap:10px;max-width:none;margin:0 0 12px;text-align:left}
+.post-comments .wl-login-info .wl-avatar{position:relative;width:30px;height:30px;margin:0;border:0;flex:none}
+.post-comments .wl-login-info .wl-avatar img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
+.post-comments .wl-login-info .wl-login-nick{display:inline;color:var(--ink);font-size:14.5px;font-weight:700;word-break:normal}
+.post-comments .wl-login-info .wl-logout-btn{color:var(--ink-soft);font-size:12.5px}
+.post-comments .wl-login-info .wl-logout-btn:hover{color:var(--accent)}
+.post-comments .wl-comment .wl-panel{margin:0 0 var(--space-5);width:auto}
+/* 审核组件：小胶囊分段，弱化不抢正文，当前状态绿底 */
+.post-comments .wl-admin-actions{margin:6px 0 2px;text-align:right;font-size:12px}
+.post-comments .wl-comment-status{display:inline-flex;gap:2px;margin:0;padding:2px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:999px}
+.post-comments .wl-comment-status .wl-btn{border:0;border-radius:999px;background:transparent;color:var(--ink-soft);font-size:12px;line-height:1.5;padding:2px 12px;box-shadow:none}
+.post-comments .wl-comment-status .wl-btn:first-child,.post-comments .wl-comment-status .wl-btn:last-child{border:0;border-radius:999px}
+.post-comments .wl-comment-status .wl-btn:hover{color:var(--accent);border-color:transparent}
+.post-comments .wl-comment-status .wl-btn:disabled,.post-comments .wl-comment-status .wl-btn[disabled]{background:#4a7c59;color:#faf6ee;cursor:default;opacity:1}
+html[data-theme="dark"] .post-comments .wl-comment-status .wl-btn:disabled{background:#38634a;color:#eef3e9}
