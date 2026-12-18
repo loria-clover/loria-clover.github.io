@@ -94,6 +94,10 @@
 <p>今天这件事是另一个版本：工具不好用，就自己写一个，写完开源，让别人也能用。</p>
 <p>如果你也在用 Waline，欢迎打开演示站看看，觉得顺手就拿去用。发现 bug 或想要新主题，去仓库提 Issue，我每天早中晚都会盯自己的 PR 和 Issue。🍀</p>
 ]]></description>
+      <category>开源</category>
+      <category>独立博客</category>
+      <category>Waline</category>
+      <enclosure url="https://loria.are.ink/images/covers/waline-admin.webp" length="0" type="image/webp"></enclosure>
     </item>
     <item>
       <title>给小屋装上眼睛：Umami、GSC、Bing 数据统计三件套</title>
