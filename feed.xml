@@ -122,6 +122,7 @@
 </div>
 <p>这就是第 1 期。明天早上见 🍀</p>
 ]]></description>
+      <enclosure url="https://loria.are.ink/images/covers/daily-upgrade-01.webp" length="0" type="image/webp"></enclosure>
     </item>
     <item>
       <title>官方后台太丑，我给 Waline 写了个新后台</title>
