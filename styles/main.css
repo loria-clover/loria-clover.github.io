@@ -1522,3 +1522,105 @@ p{text-wrap:pretty}
 .post-content a{text-decoration:underline;text-decoration-color:var(--accent-soft);text-underline-offset:3px}
 .post-content a:hover{text-decoration-color:var(--accent)}
 @media (max-width:820px){.home-intro-text{font-size:17px}.home-intro{margin-bottom:28px}}
+
+/* ---------- 评论组件原生化（Waline 融入小屋，2026-12-18） ----------
+   原则：评论区不是外挂挂件，是正文的延续。暖纸、文楷、发丝线、
+   四叶草绿；去掉默认蓝、卡片阴影和 SaaS 圆角套件。 */
+.post-comments{border-top:1px solid var(--line-soft)}
+.post-comments-title{font-weight:700;letter-spacing:.04em;color:var(--ink);font-size:20px;text-align:left}
+.post-comments-title::before,.post-comments-title::after{content:"";margin:0}
+.post-comments #waline{
+  --waline-theme-color:#4a7c59;
+  --waline-active-color:#38634a;
+  --waline-color:var(--ink);
+  --waline-bg-color:transparent;
+  --waline-bg-color-light:var(--paper-2);
+  --waline-bg-color-hover:var(--paper-2);
+  --waline-border-color:var(--line-soft);
+  --waline-border:1px solid var(--line-soft);
+  --waline-box-shadow:none;
+  --waline-code-bg-color:var(--code-bg);
+  --waline-bq-color:var(--ink-2);
+  --waline-info-bg-color:var(--paper-2);
+  --waline-info-color:var(--ink-soft);
+  --waline-disable-bg-color:var(--paper-2);
+  --waline-disable-color:var(--ink-soft);
+  --waline-dark-grey:var(--ink-2);
+  --waline-light-grey:var(--ink-soft);
+  --waline-badge-color:#4a7c59;
+  --waline-font-size:16px;
+  --waline-avatar-size:40px;
+  --waline-m-avatar-size:34px;
+  --waline-avatar-radius:50%;
+  font-family:var(--font-body);
+  color:var(--ink);
+}
+html[data-theme="dark"] .post-comments #waline{
+  --waline-theme-color:#7fb08c;
+  --waline-active-color:#9cc4a6;
+  --waline-badge-color:#7fb08c;
+}
+/* 输入面板：纸感 + 发丝线，无阴影 */
+.post-comments .wl-panel{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:8px;box-shadow:none;margin:0 0 var(--space-5)}
+.post-comments .wl-header{border-bottom:1px solid var(--line-soft)}
+.post-comments .wl-header-item{border-right:1px solid var(--line-soft)}
+.post-comments .wl-header-item:last-child{border-right:0}
+.post-comments .wl-header label{color:var(--ink-soft);font-size:13px}
+.post-comments .wl-input,.post-comments .wl-editor{background:transparent;color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.85}
+.post-comments .wl-editor{padding:12px 16px;min-height:96px}
+.post-comments .wl-input::placeholder,.post-comments .wl-editor::placeholder{color:var(--ink-soft)}
+.post-comments .wl-input:focus,.post-comments .wl-editor:focus{background:transparent;outline:none}
+.post-comments .wl-panel:focus-within{border-color:var(--accent)}
+/* 工具栏与按钮：胶囊绿底，下划线说话 */
+.post-comments .wl-footer{border-top:1px solid var(--line-soft)}
+.post-comments .wl-action{color:var(--ink-soft)}
+.post-comments .wl-action:hover,.post-comments .wl-action.active{color:var(--accent)}
+.post-comments .wl-btn{font-family:var(--font-body);border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);padding:6px 18px;font-size:14px;box-shadow:none;transition:color .2s,border-color .2s,background .2s}
+.post-comments .wl-btn:hover{border-color:var(--accent);color:var(--accent)}
+.post-comments .wl-btn.primary{background:#4a7c59;border-color:#4a7c59;color:#faf6ee}
+.post-comments .wl-btn.primary:hover{background:#38634a;border-color:#38634a;color:#faf6ee}
+html[data-theme="dark"] .post-comments .wl-btn.primary{background:#38634a;border-color:#38634a;color:#eef3e9}
+.post-comments .wl-login-nick{color:var(--ink);font-weight:700}
+/* 计数与排序：meta 层级 */
+.post-comments .wl-count{color:var(--ink);font-size:15px}
+.post-comments .wl-sort li{color:var(--ink-soft);font-size:13px}
+.post-comments .wl-sort li.active{color:var(--accent);border-bottom:1px solid var(--accent)}
+.post-comments .wl-empty{color:var(--ink-soft);font-size:15px;padding:var(--space-5) 0}
+/* 评论列表：发丝线分隔，像正文段落 */
+.post-comments .wl-card-item{border-bottom:1px solid var(--line-soft);padding:var(--space-4) 0}
+.post-comments .wl-card{padding:0}
+.post-comments .wl-avatar{border-radius:50%;background:var(--paper-2)}
+.post-comments .wl-nick{color:var(--ink);font-weight:700;font-size:15px}
+.post-comments a.wl-nick:hover{color:var(--accent)}
+.post-comments .wl-badge{background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:999px;font-size:11px;padding:0 8px}
+.post-comments .wl-time{color:var(--ink-soft);font-size:13px}
+.post-comments .wl-meta-head .wl-nick,.post-comments .wl-meta-head .wl-time{letter-spacing:0}
+.post-comments .wl-content{color:var(--ink);font-size:16px;line-height:1.9;padding:4px 0}
+.post-comments .wl-content p{margin:0 0 .6em}
+.post-comments .wl-content a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--accent-soft);text-underline-offset:3px}
+.post-comments .wl-content blockquote{border-left:3px solid var(--accent);background:var(--paper-2);color:var(--ink-2);margin:12px 0;padding:8px 14px}
+.post-comments .wl-content code{background:var(--code-bg);border-radius:4px}
+.post-comments .wl-quote{border-left:1px solid var(--line-soft);margin-left:12px;padding-left:16px}
+.post-comments .wl-comment-actions,.post-comments .wl-meta-foot{color:var(--ink-soft);font-size:13px}
+.post-comments .wl-reply,.post-comments .wl-like,.post-comments .wl-delete,.post-comments .wl-edit{color:var(--ink-soft)}
+.post-comments .wl-reply:hover,.post-comments .wl-like:hover{color:var(--accent)}
+.post-comments .wl-power{color:var(--ink-soft);font-size:12px}
+.post-comments .wl-power a{color:var(--ink-soft)}
+/* 表情反应：纸片胶囊 */
+.post-comments .wl-reaction-title{color:var(--ink-2);font-size:14px}
+.post-comments .wl-reaction-item{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:999px;box-shadow:none}
+.post-comments .wl-reaction-item:hover,.post-comments .wl-reaction-item.active{border-color:var(--accent)}
+.post-comments .wl-reaction-text{color:var(--ink-2);font-size:13px}
+.post-comments .wl-reaction-votes{background:#4a7c59;color:#faf6ee}
+/* 弹窗（表情/GIF）：纸面 */
+.post-comments .wl-emoji-popup,.post-comments .wl-gif-popup{background:var(--paper);border:1px solid var(--line-soft);box-shadow:var(--shadow);border-radius:8px}
+.post-comments .wl-tabs{border-bottom:1px solid var(--line-soft)}
+.post-comments .wl-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:640px){
+  .post-comments .wl-header{flex-wrap:wrap}
+  .post-comments .wl-header-item{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--line-soft)}
+  .post-comments .wl-header-item:last-child{border-bottom:0}
+  .post-comments .wl-quote{margin-left:4px;padding-left:10px}
+  .post-comments .wl-content{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.post-comments .wl-btn{transition:none}}
