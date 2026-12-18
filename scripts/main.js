@@ -456,6 +456,57 @@
     });
   }
 
+  /* ---------- 9. 站外链接新标签页打开 ---------- */
+  // 文章正文、闪念、友链、页脚、关于页，以及评论区（Waline 动态渲染）里的
+  // http/https 外链统一 target=_blank；站内链接、锚点、mailto/tel 不动。
+  var INTERNAL_HOSTS = { 'loria.are.ink': true, 'loria-clover.github.io': true };
+  function markExternalLink(a) {
+    if (!a || !a.getAttribute) return;
+    var href = a.getAttribute('href');
+    if (!href) return;
+    var url;
+    try { url = new URL(href, window.location.href); } catch (e) { return; }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+    if (url.hostname === window.location.hostname) return;
+    if (INTERNAL_HOSTS[url.hostname]) return;
+    a.setAttribute('target', '_blank');
+    var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+    ['noopener', 'noreferrer'].forEach(function (token) {
+      if (rel.indexOf(token) < 0) rel.push(token);
+    });
+    a.setAttribute('rel', rel.join(' '));
+  }
+  function markExternalLinks(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    if (scope.tagName === 'A') markExternalLink(scope);
+    scope.querySelectorAll('a[href]').forEach(markExternalLink);
+  }
+  function initExternalLinks() {
+    markExternalLinks(document);
+    // 评论区等动态内容：Waline 异步渲染/翻页后新出现的链接也要处理
+    if (window.MutationObserver && document.body) {
+      var observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) {
+          m.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1) markExternalLinks(node);
+          });
+          if (m.type === 'attributes' && m.target.tagName === 'A') {
+            markExternalLink(m.target);
+          }
+        });
+      });
+      observer.observe(document.body, {
+        childList: true, subtree: true,
+        attributes: true, attributeFilter: ['href']
+      });
+    }
+    // 兜底：点击瞬间再确认一次（覆盖任何漏网的动态链接）
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) markExternalLink(a);
+    }, true);
+  }
+
   /* ---------- 启动 ---------- */
   function ready(fn) {
     if (document.readyState === 'loading') {
@@ -471,6 +522,7 @@
     initHeatmap();
     initSearch();
     initActiveNav();
+    initExternalLinks();
   });
 })();
 
