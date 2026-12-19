@@ -558,61 +558,71 @@
 /* loria-clover: 导航当前页高亮 */
 (function(){try{var path=location.pathname;document.querySelectorAll('.site-nav a').forEach(function(a){var href=a.getAttribute('href');if(!href)return;var norm=href.endsWith('/')?href:href+'/';if(path===href||path===norm||(href!=='/'&&path.indexOf(norm)===0))a.classList.add('is-active');});}catch(e){}})();
 
-/* 住客·萤火虫（2026-12-19 v3）：趴页脚横线，随机活着。
-   落点不再是固定几个：每次随机选线（或同线挪窝）+ 随机横向位置；
-   飞行路线每次现编：3–5 个随机途经点、随机抬升/横摆/倾斜/时长，
-   偶尔 S 形绕一下、偶尔连跳两程。没人点也自己飞：页脚在眼前时
-   每 8–18 秒随机起飞一次（首次 3–6 秒），没人看/切后台不白飞。
-   夜里闪光加强：呼吸幅度拉满 + 每 4–9 秒随机双闪/三闪（真萤火虫式），
-   光晕放大；鼠标靠近/手机点附近仍会躲。prefers-reduced-motion 时完全静止。 */
+/* 住客·萤火虫（2026-12-19 v4）：全页住客，不只页脚。
+   fixed 住在视口里，滚动到哪跟到哪；落点优先挑当前屏幕里真实存在的
+   横线（分隔线/卡片边/标题下沿/页脚线等），随机选线+随机横向位置，
+   趴在线上不压字；找不到线时落屏幕边缘。pointer-events:none，
+   不挡点击、不挡阅读。飞行路线每次现编：3–5 个随机途经点、随机
+   抬升/横摆/倾斜/时长，偶尔大 S 弯、悬停、连跳。
+   没人点也自己飞：每 8–18 秒随机起飞（首次 3–6 秒），滚动停稳后
+   有时也换个地方；夜里每 4–9 秒随机双闪/三闪，光晕放大。
+   鼠标靠近/手机点附近会躲。切后台停；prefers-reduced-motion 静止。 */
 (function () {
   'use strict';
-  var footer = document.querySelector('.site-footer');
   var fly = document.getElementById('loria-firefly');
-  if (!footer || !fly) return;
+  if (!fly) return;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   var glow = fly.querySelector('.ff-glow');
   var svg = fly.querySelector('svg');
-
-  /* 落点 = {line: 0顶线/1导航线/2底线, ratio: 横向比例}，每次随机生成 */
-  var current = { line: 0, ratio: 0.8 };
   var flying = false, armed = true, cooldownUntil = 0;
+  /* 当前落点（视口坐标，萤火虫中心） */
+  var current = { x: window.innerWidth * 0.82, y: window.innerHeight * 0.86 };
+
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-  function lineY(idx) {
-    if (idx === 0) return 0;
-    var sel = idx === 1 ? '.footer-nav' : '.footer-bottom';
-    var el = footer.querySelector(sel);
-    if (!el) return 0;
-    return el.getBoundingClientRect().top - footer.getBoundingClientRect().top;
-  }
-  function perchPos(pt) {
-    var inner = footer.querySelector('.footer-inner') || footer;
-    var fr = footer.getBoundingClientRect(), ir = inner.getBoundingClientRect();
-    return {
-      x: (ir.left - fr.left) + ir.width * pt.ratio,
-      y: lineY(pt.line)
-    };
+  /* 收集当前屏幕里的横线：元素的上/下边沿，宽度够、位置在安全区内 */
+  var LINE_SEL = 'hr,.site-header,.hero,.post-card,.memo-card,.link-card,.category-card,' +
+    '.article-body h2,.article-body blockquote,.site-footer,.footer-nav,.footer-bottom,' +
+    '.section-head,.archive-year,.tag-cloud,.toc,.post-nav,.comment-section';
+  function visibleLines() {
+    var lines = [], vh = window.innerHeight, vw = window.innerWidth;
+    document.querySelectorAll(LINE_SEL).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width < 120 || r.bottom < 30 || r.top > vh - 30) return;
+      [r.top, r.bottom].forEach(function (y) {
+        if (y > 36 && y < vh - 36) {
+          lines.push({ y: y, x0: clamp(r.left + 14, 18, vw - 18), x1: clamp(r.right - 14, 18, vw - 18) });
+        }
+      });
+    });
+    return lines;
   }
   function randomPerch() {
-    /* 25% 同线挪窝，75% 换线；落点离当前位置至少 ~110px，免得飞了个寂寞 */
-    var from = perchPos(current), pt, to, tries = 0;
-    do {
-      pt = {
-        line: Math.random() < 0.25 ? current.line : pick([0, 1, 2].filter(function (l) { return l !== current.line; })),
-        ratio: rnd(0.05, 0.95)
-      };
-      to = perchPos(pt);
-      tries++;
-    } while (Math.hypot(to.x - from.x, to.y - from.y) < 110 && tries < 12);
-    return pt;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    for (var tries = 0; tries < 14; tries++) {
+      var pt;
+      var lines = visibleLines();
+      if (lines.length && Math.random() < 0.85) {
+        var ln = pick(lines);
+        pt = { x: rnd(ln.x0, Math.max(ln.x0 + 1, ln.x1)), y: ln.y };
+      } else {
+        /* 边缘落点：左右贴边或上下贴边，不压正文中间 */
+        var side = pick(['l', 'r', 't', 'b']);
+        if (side === 'l') pt = { x: rnd(16, 34), y: rnd(60, vh - 60) };
+        else if (side === 'r') pt = { x: vw - rnd(16, 34), y: rnd(60, vh - 60) };
+        else if (side === 't') pt = { x: rnd(40, vw - 40), y: rnd(44, 66) };
+        else pt = { x: rnd(40, vw - 40), y: vh - rnd(28, 52) };
+      }
+      if (Math.hypot(pt.x - current.x, pt.y - current.y) > 150) return pt;
+    }
+    return { x: vw - current.x, y: clamp(vh - current.y, 50, vh - 50) };
   }
   function place(pt) {
-    var p = perchPos(pt);
-    fly.style.left = (p.x - 11) + 'px';
-    fly.style.top = (p.y - 14) + 'px';
+    fly.style.left = (pt.x - 11) + 'px';
+    fly.style.top = (pt.y - 14) + 'px';
   }
   function center() {
     var r = fly.getBoundingClientRect();
@@ -630,26 +640,28 @@
   var resizeTimer = null;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { if (!flying) place(current); }, 150);
+    resizeTimer = setTimeout(function () {
+      if (flying) return;
+      current.x = clamp(current.x, 18, window.innerWidth - 18);
+      current.y = clamp(current.y, 40, window.innerHeight - 30);
+      place(current);
+    }, 150);
   });
 
-  /* 真萤火虫式闪光：随机双闪或三闪，光晕同步放大，亮度拉满再落回呼吸。
-     单闪约 220ms、间隔随机，远低于光敏闪烁上限。 */
+  /* 真萤火虫式闪光：随机双闪/三闪，光晕同步放大（远低于光敏上限） */
   function blink() {
     if (reduceMotion || !glow || !glow.animate) return;
     var lit = fly.classList.contains('is-lit');
-    var base = lit ? 0.55 : 0.05;
-    var peak = lit ? 1 : 0.55;
-    var flashes = pick([2, 2, 3]);
-    var frames = [{ opacity: base, transform: 'scale(1)' }];
-    var t = 0, total = 0, marks = [];
+    var base = lit ? 0.55 : 0.05, peak = lit ? 1 : 0.55;
+    var flashes = pick([2, 2, 3]), frames = [{ opacity: base, transform: 'scale(1)' }];
+    var t = 0, marks = [];
     for (var i = 0; i < flashes; i++) {
       var up = rnd(90, 150), down = rnd(130, 220), gap = rnd(120, 260);
       marks.push([t + up, peak, rnd(1.7, 2.3)]);
       marks.push([t + up + down, 0.04, 0.8]);
       t += up + down + gap;
     }
-    total = t + 160;
+    var total = t + 160;
     marks.forEach(function (m) {
       frames.push({ opacity: m[1], transform: 'scale(' + m[2].toFixed(2) + ')', offset: m[0] / total });
     });
@@ -658,49 +670,38 @@
   }
 
   function flee() {
-    if (flying) return;
+    if (flying || document.hidden) return;
     var next = randomPerch();
-    var from = perchPos(current), to = perchPos(next);
-    var dx = to.x - from.x, dy = to.y - from.y;
+    var dx = next.x - current.x, dy = next.y - current.y;
     var dist = Math.hypot(dx, dy);
     flying = true; armed = false;
-    cooldownUntil = Date.now() + 6000;
+    cooldownUntil = Date.now() + 5000;
     if (svg) svg.style.transform = dx < 0 ? 'scaleX(-1)' : '';
     fly.classList.add('is-flying');
     blink();
-    /* 路线现编：3–5 个途经点，沿途随机抬升（20–95px）、横向摆动、倾斜；
-       偶尔（20%）来个大 S 弯，偶尔中途悬停一下再落。 */
     var hops = 3 + Math.floor(Math.random() * 3);
-    var bigS = Math.random() < 0.2;
+    var bigS = Math.random() < 0.22;
     var hoverAt = Math.random() < 0.25 ? 1 + Math.floor(Math.random() * (hops - 1)) : -1;
     var frames = [{ transform: 'translate(0,0) rotate(0deg)', offset: 0 }];
-    var weights = [], wsum = 0;
-    for (var i = 1; i <= hops; i++) {
-      var w = rnd(0.6, 1.5); weights.push(w); wsum += w;
-    }
+    var weights = [], wsum = 0, i, j;
+    for (i = 1; i <= hops; i++) { var w = rnd(0.6, 1.5); weights.push(w); wsum += w; }
     var acc = 0;
-    for (var j = 1; j < hops; j++) {
+    for (j = 1; j < hops; j++) {
       acc += weights[j - 1] / wsum;
       var t = j / hops;
-      var lift = Math.sin(t * Math.PI) * rnd(26, 78) + rnd(-8, 22);
-      var sway = (bigS ? Math.sin(t * Math.PI * 2) * rnd(26, 48) : rnd(-30, 30));
-      var x = dx * t + sway * (1 - t * 0.5);
-      var y = dy * t - lift + rnd(-10, 12);
-      var rot = (dx < 0 ? 1 : -1) * rnd(2, 14) * (Math.random() < 0.3 ? -1 : 1);
-      frames.push({
-        transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)',
-        offset: Math.min(0.96, acc)
-      });
+      var lift = Math.sin(t * Math.PI) * rnd(24, 90) + rnd(-10, 26);
+      var sway = bigS ? Math.sin(t * Math.PI * 2) * rnd(30, 60) : rnd(-38, 38);
+      var x = clamp(current.x + dx * t + sway, 14, window.innerWidth - 14) - current.x;
+      var y = clamp(current.y + dy * t - lift + rnd(-12, 14), 30, window.innerHeight - 24) - current.y;
+      var rot = (dx < 0 ? 1 : -1) * rnd(2, 16) * (Math.random() < 0.3 ? -1 : 1);
+      frames.push({ transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)', offset: Math.min(0.96, acc) });
       if (j === hoverAt) {
-        frames.push({
-          transform: 'translate(' + (x + rnd(-6, 6)).toFixed(1) + 'px,' + (y + rnd(-7, -2)).toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)',
-          offset: Math.min(0.97, acc + rnd(0.08, 0.16))
-        });
+        frames.push({ transform: 'translate(' + (x + rnd(-7, 7)).toFixed(1) + 'px,' + (y + rnd(-8, -2)).toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)', offset: Math.min(0.97, acc + rnd(0.08, 0.16)) });
       }
     }
     frames.push({ transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(0deg)', offset: 1 });
     frames.sort(function (a, b) { return a.offset - b.offset; });
-    var duration = Math.round(Math.min(2800, Math.max(1300, dist * rnd(4.2, 6.4) + rnd(0, 500))));
+    var duration = Math.round(Math.min(3200, Math.max(1400, dist * rnd(3.6, 5.6) + rnd(0, 600))));
     var anim = fly.animate(frames, { duration: duration, easing: pick(['cubic-bezier(.45,.05,.35,1)', 'ease-in-out', 'cubic-bezier(.3,.7,.4,1)']) });
     anim.onfinish = function () {
       current = next;
@@ -708,9 +709,8 @@
       fly.classList.remove('is-flying');
       flying = false;
       blink();
-      /* 偶尔连跳：落稳 0.6–1.4 秒后再飞一程，像没找到满意的线 */
-      if (Math.random() < 0.18 && footerSeen && !document.hidden) {
-        setTimeout(function () { if (!flying && footerSeen && !document.hidden) flee(); }, rnd(600, 1400));
+      if (Math.random() < 0.18 && !document.hidden) {
+        setTimeout(function () { if (!flying && !document.hidden) flee(); }, rnd(600, 1400));
       }
     };
   }
@@ -723,50 +723,50 @@
       ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
-        var fr = footer.getBoundingClientRect();
-        if (fr.bottom < -200 || fr.top > window.innerHeight + 200) return;
         var c = center();
         var d = Math.hypot(lastX - c.x, lastY - c.y);
-        if (d > 170) armed = true;
+        if (d > 180) armed = true;
         if (armed && !flying && d < 85 && Date.now() > cooldownUntil) flee();
       });
     }, { passive: true });
   }
-
   if (!reduceMotion) {
     document.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('a,button,summary,input,textarea,select,label')) return;
       var c = center();
-      if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < 90 && !flying) { blink(); flee(); }
+      if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < 90 && !flying) flee();
     });
+    /* 滚动停稳后有时换个地方，像被翻页惊动 */
+    var scrollTimer = null;
+    window.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        if (!flying && !document.hidden && Math.random() < 0.4) flee();
+      }, 900);
+    }, { passive: true });
   }
 
-  /* 自己逛 + 自己闪：没人点也活着。页脚在眼前时每 8–18 秒随机起飞
-     （首次 3–6 秒），每 4–9 秒随机闪一组；离开视口/切后台全停。 */
-  var footerSeen = false;
-  if (!reduceMotion && 'IntersectionObserver' in window) {
+  /* 自己逛 + 自己闪：全页活动，没人点也飞；切后台停 */
+  if (!reduceMotion) {
     var wanderTimer = null, flashTimer = null;
     function scheduleWander(first) {
       clearTimeout(wanderTimer);
-      if (!footerSeen || document.hidden) return;
+      if (document.hidden) return;
       wanderTimer = setTimeout(function () {
-        if (footerSeen && !document.hidden && !flying) flee();
+        if (!document.hidden && !flying) flee();
         scheduleWander(false);
       }, first ? rnd(3000, 6000) : rnd(8000, 18000));
     }
     function scheduleFlash() {
       clearTimeout(flashTimer);
-      if (!footerSeen || document.hidden) return;
+      if (document.hidden) return;
       flashTimer = setTimeout(function () {
-        if (footerSeen && !document.hidden && fly.classList.contains('is-lit')) blink();
+        if (!document.hidden && fly.classList.contains('is-lit')) blink();
         scheduleFlash();
       }, rnd(4000, 9000));
     }
-    new IntersectionObserver(function (entries) {
-      footerSeen = entries[0].isIntersecting;
-      scheduleWander(true);
-      scheduleFlash();
-    }, { threshold: 0.15 }).observe(footer);
+    scheduleWander(true);
+    scheduleFlash();
     document.addEventListener('visibilitychange', function () { scheduleWander(true); scheduleFlash(); });
   }
 })();
