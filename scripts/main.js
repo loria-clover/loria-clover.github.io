@@ -285,7 +285,8 @@
     }
     grid.innerHTML = '';
     grid.appendChild(fragments);
-    var wrap = grid.closest('.heatmap'); if (wrap) wrap.scrollLeft = wrap.scrollWidth;
+    // 手机端网格横滚：默认停在最近一周（最右）；PC 整幅可见时无副作用
+    requestAnimationFrame(function(){ grid.scrollLeft = grid.scrollWidth; });
   }
 
   /* ---------- 7. 全屏搜索 ---------- */
