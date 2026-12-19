@@ -477,6 +477,12 @@
         a.classList.add('is-active');
       }
     });
+    /* 二级菜单命中时，一级菜单（如「期刊」）也高亮 */
+    document.querySelectorAll('.nav-sub a.is-active').forEach(function (a) {
+      var wrap = a.closest('.nav-has-sub');
+      var top = wrap && wrap.querySelector(':scope > a');
+      if (top) top.classList.add('is-active');
+    });
   }
 
   /* ---------- 9. 站外链接新标签页打开 ---------- */
