@@ -2387,3 +2387,25 @@ html[data-theme="dark"]{--dl-amber:#e8b26a;--dl-amber-soft:#3a2f1e;--dl-red:#f08
 .footer-sub{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:132px;background:var(--paper);border:1px solid var(--line-soft);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(60,50,20,.14);z-index:60;text-align:left}
 .footer-sub a{display:block;padding:8px 12px;border-radius:9px;font-size:14.5px;white-space:nowrap}
 .footer-sub a:hover{background:var(--accent-soft);border-bottom-color:transparent}
+
+/* 住客·萤火虫（2026-12-19）：只趴页脚横线，白天几乎透明、夜里微光，
+   鼠标靠近才飞一小段弧线换线落下，手机点附近眨两下，平时长时间不动。
+   不追光标、不压字（pointer-events:none）、不自动闪烁；
+   动画只动 transform/opacity，且只在 no-preference 时启用。 */
+.site-footer{position:relative}
+.firefly{position:absolute;left:0;top:0;width:22px;height:15px;z-index:2;pointer-events:none;opacity:.3;transition:opacity .8s ease}
+.firefly svg{display:block;width:22px;height:15px;overflow:visible}
+.firefly .ff-body{fill:var(--ink-soft)}
+.firefly .ff-abdomen{fill:#a08b62}
+.firefly .ff-wing{fill:var(--paper-2);stroke:var(--line);stroke-width:.5;opacity:.85;transform-origin:13px 8px}
+.firefly .ff-leg{stroke:var(--ink-soft);stroke-width:.8;stroke-linecap:round;fill:none}
+.firefly .ff-glow{fill:#e9c46a;opacity:0;transition:opacity .8s ease}
+.firefly.is-lit{opacity:.92}
+.firefly.is-lit .ff-glow{opacity:.8}
+html[data-theme="dark"] .firefly{opacity:.5}
+html[data-theme="dark"] .firefly.is-lit{opacity:1;filter:drop-shadow(0 0 6px rgba(233,196,106,.55))}
+.firefly.is-flying .ff-glow{opacity:.55}
+@media (prefers-reduced-motion:no-preference){
+  .firefly.is-flying .ff-wing{animation:ff-flutter .16s ease-in-out infinite alternate}
+  @keyframes ff-flutter{from{transform:rotate(0deg)}to{transform:rotate(-24deg)}}
+}

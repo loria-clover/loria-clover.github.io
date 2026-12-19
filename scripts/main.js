@@ -557,3 +557,121 @@
 
 /* loria-clover: 导航当前页高亮 */
 (function(){try{var path=location.pathname;document.querySelectorAll('.site-nav a').forEach(function(a){var href=a.getAttribute('href');if(!href)return;var norm=href.endsWith('/')?href:href+'/';if(path===href||path===norm||(href!=='/'&&path.indexOf(norm)===0))a.classList.add('is-active');});}catch(e){}})();
+
+/* 住客·萤火虫（2026-12-19）：趴页脚横线，克制版。
+   白天几乎透明，暗色模式或本地夜里（19:00–06:00）微光；
+   鼠标靠近（<85px）飞一小段弧线换一条线落下，之后长时间不动——
+   飞完冷却 15 秒，且指针先离开 170px 外才重新武装，不追光标、不连环躲；
+   手机/点击点在附近（<72px、且没点中链接按钮）只眨两下，滚动不算打招呼；
+   prefers-reduced-motion 时完全静止。 */
+(function () {
+  'use strict';
+  var footer = document.querySelector('.site-footer');
+  var fly = document.getElementById('loria-firefly');
+  if (!footer || !fly) return;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  var glow = fly.querySelector('.ff-glow');
+  var svg = fly.querySelector('svg');
+
+  /* 三条页脚横线上的落点：[线序号, 横向比例]，线 0=页脚顶线 1=导航线 2=底线 */
+  var PERCHES = [[0, 0.8], [1, 0.16], [2, 0.62], [0, 0.3]];
+  var current = 0, flying = false, armed = true, cooldownUntil = 0;
+
+  function lineY(idx) {
+    if (idx === 0) return 0;
+    var sel = idx === 1 ? '.footer-nav' : '.footer-bottom';
+    var el = footer.querySelector(sel);
+    if (!el) return 0;
+    return el.getBoundingClientRect().top - footer.getBoundingClientRect().top;
+  }
+  function perchPos(i) {
+    var inner = footer.querySelector('.footer-inner') || footer;
+    var fr = footer.getBoundingClientRect(), ir = inner.getBoundingClientRect();
+    return {
+      x: (ir.left - fr.left) + ir.width * PERCHES[i][1],
+      y: lineY(PERCHES[i][0])
+    };
+  }
+  function place(i) {
+    var p = perchPos(i);
+    fly.style.left = (p.x - 11) + 'px';
+    fly.style.top = (p.y - 14) + 'px';
+  }
+  function center() {
+    var r = fly.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  function updateLit() {
+    var h = new Date().getHours();
+    var night = h >= 19 || h < 6;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    fly.classList.toggle('is-lit', night || dark);
+  }
+  updateLit();
+  place(current);
+  new MutationObserver(updateLit).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (!flying) place(current); }, 150);
+  });
+
+  function blink() {
+    if (reduceMotion || flying || !glow || !glow.animate) return;
+    var base = fly.classList.contains('is-lit') ? 0.8 : 0;
+    glow.animate(
+      [{ opacity: base }, { opacity: 1 }, { opacity: 0.08 }, { opacity: 1 }, { opacity: base }],
+      { duration: 1000, easing: 'ease-in-out' }
+    );
+  }
+
+  function flee() {
+    var next = current;
+    while (next === current) next = Math.floor(Math.random() * PERCHES.length);
+    var from = perchPos(current), to = perchPos(next);
+    var dx = to.x - from.x, dy = to.y - from.y;
+    var lift = Math.min(44, 24 + Math.abs(dx) * 0.08);
+    flying = true; armed = false;
+    cooldownUntil = Date.now() + 15000;
+    if (svg) svg.style.transform = dx < 0 ? 'scaleX(-1)' : '';
+    fly.classList.add('is-flying');
+    var anim = fly.animate([
+      { transform: 'translate(0,0) rotate(0deg)' },
+      { transform: 'translate(' + (dx * 0.5) + 'px,' + (dy * 0.5 - lift) + 'px) rotate(' + (dx < 0 ? 6 : -6) + 'deg)', offset: 0.55 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(0deg)' }
+    ], { duration: 1300, easing: 'cubic-bezier(.45,.05,.35,1)' });
+    anim.onfinish = function () {
+      current = next;
+      place(current);
+      fly.classList.remove('is-flying');
+      flying = false;
+    };
+  }
+
+  if (!reduceMotion && finePointer) {
+    var ticking = false, lastX = 0, lastY = 0;
+    document.addEventListener('pointermove', function (e) {
+      lastX = e.clientX; lastY = e.clientY;
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var fr = footer.getBoundingClientRect();
+        if (fr.bottom < -200 || fr.top > window.innerHeight + 200) return;
+        var c = center();
+        var d = Math.hypot(lastX - c.x, lastY - c.y);
+        if (d > 170) armed = true;
+        if (armed && !flying && d < 85 && Date.now() > cooldownUntil) flee();
+      });
+    }, { passive: true });
+  }
+
+  if (!reduceMotion) {
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a,button,summary,input,textarea,select,label')) return;
+      var c = center();
+      if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < 72) blink();
+    });
+  }
+})();
