@@ -558,11 +558,11 @@
 /* loria-clover: 导航当前页高亮 */
 (function(){try{var path=location.pathname;document.querySelectorAll('.site-nav a').forEach(function(a){var href=a.getAttribute('href');if(!href)return;var norm=href.endsWith('/')?href:href+'/';if(path===href||path===norm||(href!=='/'&&path.indexOf(norm)===0))a.classList.add('is-active');});}catch(e){}})();
 
-/* 住客·萤火虫（2026-12-19）：趴页脚横线，克制版。
-   白天几乎透明，暗色模式或本地夜里（19:00–06:00）微光；
-   鼠标靠近（<85px）飞一小段弧线换一条线落下，之后长时间不动——
-   飞完冷却 15 秒，且指针先离开 170px 外才重新武装，不追光标、不连环躲；
-   手机/点击点在附近（<72px、且没点中链接按钮）只眨两下，滚动不算打招呼；
+/* 住客·萤火虫（2026-12-19）：趴页脚横线，克制但活着。
+   白天几乎透明，暗色模式或本地夜里（19:00–06:00）呼吸微光、身体微晃、偶尔抖翅；
+   鼠标靠近（<85px）或手机点它附近（<90px、没点中链接按钮）飞一小段弧线换线落下，
+   飞完冷却 9 秒，指针先离开 170px 外才重新武装，不追光标、不连环躲；
+   页脚在眼前时，隔 28–45 秒自己换一条线（首次约 7 秒），没人看就不飞；
    prefers-reduced-motion 时完全静止。 */
 (function () {
   'use strict';
@@ -633,7 +633,7 @@
     var dx = to.x - from.x, dy = to.y - from.y;
     var lift = Math.min(44, 24 + Math.abs(dx) * 0.08);
     flying = true; armed = false;
-    cooldownUntil = Date.now() + 15000;
+    cooldownUntil = Date.now() + 9000;
     if (svg) svg.style.transform = dx < 0 ? 'scaleX(-1)' : '';
     fly.classList.add('is-flying');
     var anim = fly.animate([
@@ -671,7 +671,27 @@
     document.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('a,button,summary,input,textarea,select,label')) return;
       var c = center();
-      if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < 72) blink();
+      if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < 90 && !flying) { blink(); flee(); }
     });
+  }
+
+  /* 自己逛：页脚在眼前才排班，首次约 7 秒，之后每 28–45 秒换一条线；
+     页脚离开视口或页面切后台就取消，没人看不白飞。 */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var wanderTimer = null, footerSeen = false;
+    function scheduleWander(first) {
+      clearTimeout(wanderTimer);
+      if (!footerSeen || document.hidden) return;
+      var wait = first ? 7000 : 28000 + Math.random() * 17000;
+      wanderTimer = setTimeout(function () {
+        if (footerSeen && !document.hidden && !flying && Date.now() > cooldownUntil) flee();
+        scheduleWander(false);
+      }, wait);
+    }
+    new IntersectionObserver(function (entries) {
+      footerSeen = entries[0].isIntersecting;
+      scheduleWander(true);
+    }, { threshold: 0.15 }).observe(footer);
+    document.addEventListener('visibilitychange', function () { scheduleWander(true); });
   }
 })();

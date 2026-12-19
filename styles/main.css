@@ -2389,8 +2389,9 @@ html[data-theme="dark"]{--dl-amber:#e8b26a;--dl-amber-soft:#3a2f1e;--dl-red:#f08
 .footer-sub a:hover{background:var(--accent-soft);border-bottom-color:transparent}
 
 /* 住客·萤火虫（2026-12-19）：只趴页脚横线，白天几乎透明、夜里微光，
-   鼠标靠近才飞一小段弧线换线落下，手机点附近眨两下，平时长时间不动。
-   不追光标、不压字（pointer-events:none）、不自动闪烁；
+   鼠标靠近或手机点它附近就飞一小段弧线换线落下；平时有极轻的呼吸光、
+   身体微晃、偶尔抖一下翅膀，页脚在眼前时隔阵子自己换条线——活着，但不闹。
+   不追光标、不压字（pointer-events:none）；
    动画只动 transform/opacity，且只在 no-preference 时启用。 */
 .site-footer{position:relative}
 .firefly{position:absolute;left:0;top:0;width:22px;height:15px;z-index:2;pointer-events:none;opacity:.3;transition:opacity .8s ease}
@@ -2406,6 +2407,15 @@ html[data-theme="dark"] .firefly{opacity:.5}
 html[data-theme="dark"] .firefly.is-lit{opacity:1;filter:drop-shadow(0 0 6px rgba(233,196,106,.55))}
 .firefly.is-flying .ff-glow{opacity:.55}
 @media (prefers-reduced-motion:no-preference){
+  /* 待机小动作：身体极轻微晃（飞时停下，让方向翻转生效） */
+  .firefly:not(.is-flying) svg{animation:ff-idle 3.6s ease-in-out infinite alternate}
+  @keyframes ff-idle{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-1.2px) rotate(-2.5deg)}}
+  /* 夜里呼吸光：慢、幅度小，不是闪烁 */
+  .firefly.is-lit:not(.is-flying) .ff-glow{animation:ff-breathe 2.8s ease-in-out infinite alternate}
+  @keyframes ff-breathe{from{opacity:.45}to{opacity:.95}}
+  /* 翅膀偶尔抖两下，其余时间安静 */
+  .firefly:not(.is-flying) .ff-wing{animation:ff-wing-idle 7s ease-in-out infinite}
+  @keyframes ff-wing-idle{0%,76%,100%{transform:rotate(0deg)}80%,88%{transform:rotate(-20deg)}84%,92%{transform:rotate(0deg)}}
   .firefly.is-flying .ff-wing{animation:ff-flutter .16s ease-in-out infinite alternate}
   @keyframes ff-flutter{from{transform:rotate(0deg)}to{transform:rotate(-24deg)}}
 }
