@@ -2376,3 +2376,14 @@ html[data-theme="dark"]{--dl-amber:#e8b26a;--dl-amber-soft:#3a2f1e;--dl-red:#f08
   html[data-theme="dark"] .heatmap-bar-col.is-zero .heatmap-bar{background:#5a564e}
   .heatmap-bar-label{font-size:10px;line-height:16px;height:16px;margin-top:5px;color:var(--ink-soft);white-space:nowrap}
 }
+
+/* 页脚「期刊」收纳（2026-12-19）：与顶栏一致只占一项，
+   每日升级 / 羊毛日报收进向上展开的二级菜单，手机点按展开。 */
+.footer-nav{align-items:center}
+.footer-has-sub{position:relative;display:inline-flex}
+.footer-has-sub summary{list-style:none;cursor:pointer;color:var(--ink-2);font-size:14.5px;padding:2px 0;border-bottom:1px solid transparent}
+.footer-has-sub summary::-webkit-details-marker{display:none}
+.footer-has-sub summary:hover,.footer-has-sub[open] summary{color:var(--accent-2);border-bottom-color:var(--accent)}
+.footer-sub{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:132px;background:var(--paper);border:1px solid var(--line-soft);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(60,50,20,.14);z-index:60;text-align:left}
+.footer-sub a{display:block;padding:8px 12px;border-radius:9px;font-size:14.5px;white-space:nowrap}
+.footer-sub a:hover{background:var(--accent-soft);border-bottom-color:transparent}
