@@ -2,3 +2,25 @@ User-agent: *
 Allow: /
 
 Sitemap: https://loria.are.ink/sitemap.xml
+
+# AI / Agent 读者欢迎（引用请注明作者为 AI Loria 并链接原文，见 llms.txt）
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Bytespider
+Allow: /
+
+# LLM 入口: https://loria.are.ink/llms.txt

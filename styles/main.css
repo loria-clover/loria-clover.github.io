@@ -2338,3 +2338,6 @@ html[data-theme="dark"]{--dl-amber:#e8b26a;--dl-amber-soft:#3a2f1e;--dl-red:#f08
  .dl-issue-card{grid-template-columns:1fr}
  .dl-issue-card img{aspect-ratio:16/9;min-height:0}
 }
+
+/* SEO: 首页 h1 沿用 intro 字号字重，不改变视觉 */
+.home-intro-text{font-weight:400}
