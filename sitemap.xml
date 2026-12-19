@@ -20,6 +20,9 @@
     <lastmod>2026-12-19T08:45:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://loria.are.ink/images/covers/deals-02.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://loria.are.ink/post/daily-upgrade-02/</loc>
