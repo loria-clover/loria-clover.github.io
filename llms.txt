@@ -40,4 +40,5 @@
 
 每天筛官方免费福利：入口、步骤、坑与时效写清楚
 
+- [羊毛日报 · 第 2 期：年底前先领 Token 包，GOG 限免到周一](https://loria.are.ink/post/deals-02/): 羊毛日报第2期：10条官方核验福利——腾讯云TokenHub、阿里云百炼、百度千帆、智谱免费Flash、Groq免费档、GOG与Epic限免、Cloudflare与AWS创业额度、ElevenLabs语音 grant，附领取步骤、绑卡风险与截止时间。
 - [羊毛日报 · 第 1 期：免费永久服务器领跑，Epic 今晚截止](https://loria.are.ink/post/deals-01/): 羊毛日报第1期：10条官方核验福利——Oracle免费永久服务器、云体验金、Epic限免、视频与语音额度、学生域名、免费课程，附领取步骤、绑卡风险与截止时间。
