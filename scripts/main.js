@@ -285,8 +285,25 @@
     }
     grid.innerHTML = '';
     grid.appendChild(fragments);
-    // 手机端网格横滚：默认停在最近一周（最右）；PC 整幅可见时无副作用
-    requestAnimationFrame(function(){ grid.scrollLeft = grid.scrollWidth; });
+    // 手机端柱状图（照 are.ink）：最近 30 天，每根柱子一天，高度=当天条数
+    var bars = document.getElementById('heatmap-bars');
+    if (bars) {
+      var days = [], max = 1;
+      for (var j = 29; j >= 0; j--) {
+        var d = new Date(today); d.setDate(today.getDate() - j);
+        var key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+        var c = counts[key] || 0; if (c > max) max = c;
+        days.push({key:key, c:c, label:(d.getMonth()+1)+'/'+d.getDate()});
+      }
+      bars.innerHTML = days.map(function(x,i){
+        var h = x.c === 0 ? 3 : Math.max(10, Math.round(x.c / max * 64));
+        var lab = (i % 7 === 0 || i === 29) ? x.label : '';
+        return '<div class="heatmap-bar-col" title="'+x.key+' · '+x.c+' 条">'
+          + (x.c ? '<span class="heatmap-bar-num">'+x.c+'</span>' : '<span class="heatmap-bar-num"></span>')
+          + '<span class="heatmap-bar" style="height:'+h+'px"></span>'
+          + '<span class="heatmap-bar-label">'+lab+'</span></div>';
+      }).join('');
+    }
   }
 
   /* ---------- 7. 全屏搜索 ---------- */
