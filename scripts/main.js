@@ -558,15 +558,16 @@
 /* loria-clover: 导航当前页高亮 */
 (function(){try{var path=location.pathname;document.querySelectorAll('.site-nav a').forEach(function(a){var href=a.getAttribute('href');if(!href)return;var norm=href.endsWith('/')?href:href+'/';if(path===href||path===norm||(href!=='/'&&path.indexOf(norm)===0))a.classList.add('is-active');});}catch(e){}})();
 
-/* 住客·萤火虫（2026-12-19 v5）：全页住客，不只页脚。
+/* 住客·萤火虫（2026-12-19 v6）：全页住客，不只页脚。
    absolute + 页面坐标住在页面上：滑动时随页面一起走，趴着的横线
    滑到哪它滑到哪，落脚点不飘；滚动停稳后若已滑出视口，就从滑走
    的方向飞回视口、落到当前屏幕里真实存在的横线（分隔线/卡片边/
    标题下沿/页脚线等）上，随机选线+随机横向位置，不压字；找不到
    线时落屏幕边缘。pointer-events:none，不挡点击、不挡阅读。
    飞行路线每次现编：3–5 个随机途经点、随机抬升/横摆/倾斜/时长，
-   偶尔大 S 弯、悬停、连跳。没人点也自己飞：每 8–18 秒随机起飞
-   （首次 3–6 秒）；夜里每 4–9 秒随机双闪/三闪，光晕放大。
+   偶尔大 S 弯、悬停。没人点也自己飞，但克制：每 35–60 秒才
+   随机起飞一次（首次 14–22 秒），不连跳；夜里每 4–9 秒随机
+   双闪/三闪，光晕放大。
    鼠标靠近/手机点附近会躲。切后台停；prefers-reduced-motion 不飞
    （滑出视口后停稳时直接换到视口内的落点，不做动画）。 */
 (function () {
@@ -580,7 +581,7 @@
   var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   var glow = fly.querySelector('.ff-glow');
   var svg = fly.querySelector('svg');
-  var flying = false, armed = true, cooldownUntil = 0;
+  var flying = false, armed = true, cooldownUntil = 0, clickCooldownUntil = 0;
   var scrolling = false, returnPending = false;
   /* 当前落点（页面坐标，萤火虫中心）：滑动时不改它，它就钉在原地随页走 */
   var current = { x: window.scrollX + window.innerWidth * 0.82, y: window.scrollY + window.innerHeight * 0.86 };
@@ -701,7 +702,7 @@
     var dx = nextVp.x - start.x, dy = nextVp.y - start.y;
     var dist = Math.hypot(dx, dy);
     flying = true; armed = false;
-    cooldownUntil = Date.now() + 5000;
+    cooldownUntil = Date.now() + 18000;
     if (svg) svg.style.transform = dx < 0 ? 'scaleX(-1)' : '';
     fly.classList.add('is-flying');
     blink();
@@ -734,25 +735,23 @@
       place(current);
       fly.classList.remove('is-flying');
       flying = false;
+      /* 落稳后安静待着：鼠标躲避冷却 18 秒、点击躲避冷却 4 秒，不连跳 */
+      cooldownUntil = Date.now() + 18000;
+      clickCooldownUntil = Date.now() + 4000;
       blink();
       /* 飞的途中用户滑走了：落稳后立刻再判断要不要飞回视口 */
-      if (returnPending && !scrolling) { returnPending = false; maybeReturn(); return; }
-      if (Math.random() < 0.18 && !document.hidden && !scrolling) {
-        setTimeout(function () { if (!flying && !document.hidden && !scrolling) flee(); }, rnd(600, 1400));
-      }
+      if (returnPending && !scrolling) { returnPending = false; maybeReturn(); }
     };
   }
 
   /* 滚动停稳后：已滑出视口（或贴边）就飞回视口内的落点；
-     还在视口里就继续趴原来的线（落脚点没丢），偶尔才换个地方 */
+     还在视口里就继续趴原来的线（落脚点没丢），不乱飞 */
   function maybeReturn() {
     if (document.hidden || scrolling) return;
     if (flying) { returnPending = true; return; }
     if (!inSafeZone(toViewport(current))) {
       if (reduceMotion) { current = toPage(randomPerch()); place(current); }
       else flee();
-    } else if (!reduceMotion && Math.random() < 0.15) {
-      flee();
     }
   }
 
@@ -775,7 +774,7 @@
     document.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('a,button,summary,input,textarea,select,label')) return;
       var c = center();
-      if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < 90 && !flying) flee();
+      if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < 90 && !flying && Date.now() > clickCooldownUntil) flee();
     });
   }
   /* 滑动中：萤火虫钉在页面原地随页走（absolute 页面坐标，什么都不用做），
@@ -810,7 +809,7 @@
         /* 滑动中、或已滑出视口等停稳飞回时，不另起飞 */
         if (!document.hidden && !flying && !scrolling && inSafeZone(toViewport(current))) flee();
         scheduleWander(false);
-      }, first ? rnd(3000, 6000) : rnd(8000, 18000));
+      }, first ? rnd(14000, 22000) : rnd(35000, 60000));
     }
     function scheduleFlash() {
       clearTimeout(flashTimer);
