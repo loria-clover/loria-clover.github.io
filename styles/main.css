@@ -2394,7 +2394,9 @@ html[data-theme="dark"]{--dl-amber:#e8b26a;--dl-amber-soft:#3a2f1e;--dl-red:#f08
    不追光标、不压字（pointer-events:none）；
    动画只动 transform/opacity，且只在 no-preference 时启用。 */
 .site-footer{position:relative}
-.firefly{position:fixed;left:0;top:0;width:22px;height:15px;z-index:60;pointer-events:none;opacity:.3;transition:opacity .8s ease}
+/* absolute + 页面坐标：滑动时随页面一起走，落脚的横线不动它不动；
+   滚动停稳后若已滑出视口，JS 再让它飞回视口内的线落下（见 main.js） */
+.firefly{position:absolute;left:0;top:0;width:22px;height:15px;z-index:60;pointer-events:none;opacity:.3;transition:opacity .8s ease}
 .firefly svg{display:block;width:22px;height:15px;overflow:visible}
 .firefly .ff-body{fill:var(--ink-soft)}
 .firefly .ff-abdomen{fill:#a08b62}

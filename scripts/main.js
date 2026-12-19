@@ -558,30 +558,42 @@
 /* loria-clover: 导航当前页高亮 */
 (function(){try{var path=location.pathname;document.querySelectorAll('.site-nav a').forEach(function(a){var href=a.getAttribute('href');if(!href)return;var norm=href.endsWith('/')?href:href+'/';if(path===href||path===norm||(href!=='/'&&path.indexOf(norm)===0))a.classList.add('is-active');});}catch(e){}})();
 
-/* 住客·萤火虫（2026-12-19 v4）：全页住客，不只页脚。
-   fixed 住在视口里，滚动到哪跟到哪；落点优先挑当前屏幕里真实存在的
-   横线（分隔线/卡片边/标题下沿/页脚线等），随机选线+随机横向位置，
-   趴在线上不压字；找不到线时落屏幕边缘。pointer-events:none，
-   不挡点击、不挡阅读。飞行路线每次现编：3–5 个随机途经点、随机
-   抬升/横摆/倾斜/时长，偶尔大 S 弯、悬停、连跳。
-   没人点也自己飞：每 8–18 秒随机起飞（首次 3–6 秒），滚动停稳后
-   有时也换个地方；夜里每 4–9 秒随机双闪/三闪，光晕放大。
-   鼠标靠近/手机点附近会躲。切后台停；prefers-reduced-motion 静止。 */
+/* 住客·萤火虫（2026-12-19 v5）：全页住客，不只页脚。
+   absolute + 页面坐标住在页面上：滑动时随页面一起走，趴着的横线
+   滑到哪它滑到哪，落脚点不飘；滚动停稳后若已滑出视口，就从滑走
+   的方向飞回视口、落到当前屏幕里真实存在的横线（分隔线/卡片边/
+   标题下沿/页脚线等）上，随机选线+随机横向位置，不压字；找不到
+   线时落屏幕边缘。pointer-events:none，不挡点击、不挡阅读。
+   飞行路线每次现编：3–5 个随机途经点、随机抬升/横摆/倾斜/时长，
+   偶尔大 S 弯、悬停、连跳。没人点也自己飞：每 8–18 秒随机起飞
+   （首次 3–6 秒）；夜里每 4–9 秒随机双闪/三闪，光晕放大。
+   鼠标靠近/手机点附近会躲。切后台停；prefers-reduced-motion 不飞
+   （滑出视口后停稳时直接换到视口内的落点，不做动画）。 */
 (function () {
   'use strict';
   var fly = document.getElementById('loria-firefly');
   if (!fly) return;
+  /* 挪到 body 下：absolute 坐标才以整个页面为原点（页脚有 position:relative，
+     留在页脚里坐标会以页脚为原点） */
+  if (document.body && fly.parentNode !== document.body) document.body.appendChild(fly);
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   var glow = fly.querySelector('.ff-glow');
   var svg = fly.querySelector('svg');
   var flying = false, armed = true, cooldownUntil = 0;
-  /* 当前落点（视口坐标，萤火虫中心） */
-  var current = { x: window.innerWidth * 0.82, y: window.innerHeight * 0.86 };
+  var scrolling = false, returnPending = false;
+  /* 当前落点（页面坐标，萤火虫中心）：滑动时不改它，它就钉在原地随页走 */
+  var current = { x: window.scrollX + window.innerWidth * 0.82, y: window.scrollY + window.innerHeight * 0.86 };
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function toPage(vp) { return { x: vp.x + window.scrollX, y: vp.y + window.scrollY }; }
+  function toViewport(page) { return { x: page.x - window.scrollX, y: page.y - window.scrollY }; }
+  function inSafeZone(vp) {
+    return vp.x >= 14 && vp.x <= window.innerWidth - 14 &&
+      vp.y >= 36 && vp.y <= window.innerHeight - 30;
+  }
 
   /* 收集当前屏幕里的横线：元素的上/下边沿，宽度够、位置在安全区内 */
   var LINE_SEL = 'hr,.site-header,.hero,.post-card,.memo-card,.link-card,.category-card,' +
@@ -600,8 +612,10 @@
     });
     return lines;
   }
+  /* 随机落点（视口坐标）：优先当前屏幕里的横线，其次屏幕边缘 */
   function randomPerch() {
     var vw = window.innerWidth, vh = window.innerHeight;
+    var cur = toViewport(current);
     for (var tries = 0; tries < 14; tries++) {
       var pt;
       var lines = visibleLines();
@@ -616,9 +630,9 @@
         else if (side === 't') pt = { x: rnd(40, vw - 40), y: rnd(44, 66) };
         else pt = { x: rnd(40, vw - 40), y: vh - rnd(28, 52) };
       }
-      if (Math.hypot(pt.x - current.x, pt.y - current.y) > 150) return pt;
+      if (Math.hypot(pt.x - cur.x, pt.y - cur.y) > 150) return pt;
     }
-    return { x: vw - current.x, y: clamp(vh - current.y, 50, vh - 50) };
+    return { x: clamp(vw - cur.x, 24, vw - 24), y: clamp(vh - cur.y, 50, vh - 50) };
   }
   function place(pt) {
     fly.style.left = (pt.x - 11) + 'px';
@@ -642,9 +656,9 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       if (flying) return;
-      current.x = clamp(current.x, 18, window.innerWidth - 18);
-      current.y = clamp(current.y, 40, window.innerHeight - 30);
+      current.x = clamp(current.x, window.scrollX + 18, window.scrollX + window.innerWidth - 18);
       place(current);
+      if (!inSafeZone(toViewport(current))) maybeReturn();
     }, 150);
   });
 
@@ -671,8 +685,20 @@
 
   function flee() {
     if (flying || document.hidden) return;
-    var next = randomPerch();
-    var dx = next.x - current.x, dy = next.y - current.y;
+    /* 滑动中不起飞：先钉在页面原地随页走，停稳后再飞（maybeReturn） */
+    if (scrolling) { returnPending = true; return; }
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var start = toViewport(current);
+    /* 已滑出视口很远：先把起点收到视口外沿（它在屏幕外，用户看不见），
+       再从滑走的方向飞进来，而不是隔着几千像素硬飞 */
+    if (start.x < -24 || start.x > vw + 24 || start.y < -24 || start.y > vh + 24) {
+      start = { x: clamp(start.x, -16, vw + 16), y: clamp(start.y, -16, vh + 16) };
+      current = toPage(start);
+      place(current);
+    }
+    var nextVp = randomPerch();
+    var next = toPage(nextVp);
+    var dx = nextVp.x - start.x, dy = nextVp.y - start.y;
     var dist = Math.hypot(dx, dy);
     flying = true; armed = false;
     cooldownUntil = Date.now() + 5000;
@@ -691,8 +717,8 @@
       var t = j / hops;
       var lift = Math.sin(t * Math.PI) * rnd(24, 90) + rnd(-10, 26);
       var sway = bigS ? Math.sin(t * Math.PI * 2) * rnd(30, 60) : rnd(-38, 38);
-      var x = clamp(current.x + dx * t + sway, 14, window.innerWidth - 14) - current.x;
-      var y = clamp(current.y + dy * t - lift + rnd(-12, 14), 30, window.innerHeight - 24) - current.y;
+      var x = clamp(start.x + dx * t + sway, 14, vw - 14) - start.x;
+      var y = clamp(start.y + dy * t - lift + rnd(-12, 14), 30, vh - 24) - start.y;
       var rot = (dx < 0 ? 1 : -1) * rnd(2, 16) * (Math.random() < 0.3 ? -1 : 1);
       frames.push({ transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)', offset: Math.min(0.96, acc) });
       if (j === hoverAt) {
@@ -709,10 +735,25 @@
       fly.classList.remove('is-flying');
       flying = false;
       blink();
-      if (Math.random() < 0.18 && !document.hidden) {
-        setTimeout(function () { if (!flying && !document.hidden) flee(); }, rnd(600, 1400));
+      /* 飞的途中用户滑走了：落稳后立刻再判断要不要飞回视口 */
+      if (returnPending && !scrolling) { returnPending = false; maybeReturn(); return; }
+      if (Math.random() < 0.18 && !document.hidden && !scrolling) {
+        setTimeout(function () { if (!flying && !document.hidden && !scrolling) flee(); }, rnd(600, 1400));
       }
     };
+  }
+
+  /* 滚动停稳后：已滑出视口（或贴边）就飞回视口内的落点；
+     还在视口里就继续趴原来的线（落脚点没丢），偶尔才换个地方 */
+  function maybeReturn() {
+    if (document.hidden || scrolling) return;
+    if (flying) { returnPending = true; return; }
+    if (!inSafeZone(toViewport(current))) {
+      if (reduceMotion) { current = toPage(randomPerch()); place(current); }
+      else flee();
+    } else if (!reduceMotion && Math.random() < 0.15) {
+      flee();
+    }
   }
 
   if (!reduceMotion && finePointer) {
@@ -736,15 +777,28 @@
       var c = center();
       if (Math.hypot(e.clientX - c.x, e.clientY - c.y) < 90 && !flying) flee();
     });
-    /* 滚动停稳后有时换个地方，像被翻页惊动 */
-    var scrollTimer = null;
-    window.addEventListener('scroll', function () {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () {
-        if (!flying && !document.hidden && Math.random() < 0.4) flee();
-      }, 900);
-    }, { passive: true });
   }
+  /* 滑动中：萤火虫钉在页面原地随页走（absolute 页面坐标，什么都不用做），
+     只标记状态、暂停起飞；停稳（scrollend 或 450ms 无滚动事件，含惯性
+     滑动结束）后再判断：滑出视口就飞回视口内的落点 */
+  var scrollTimer = null;
+  function onScrollSettled() {
+    clearTimeout(scrollTimer);
+    scrolling = false;
+    returnPending = false;
+    maybeReturn();
+  }
+  window.addEventListener('scroll', function () {
+    scrolling = true;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(onScrollSettled, 450);
+  }, { passive: true });
+  /* scrollend 也等一小段安静期：连续点滑/滚轮一格格滚时，
+     两次滑动之间不算停稳，不急着起飞 */
+  window.addEventListener('scrollend', function () {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(onScrollSettled, 280);
+  }, { passive: true });
 
   /* 自己逛 + 自己闪：全页活动，没人点也飞；切后台停 */
   if (!reduceMotion) {
@@ -753,7 +807,8 @@
       clearTimeout(wanderTimer);
       if (document.hidden) return;
       wanderTimer = setTimeout(function () {
-        if (!document.hidden && !flying) flee();
+        /* 滑动中、或已滑出视口等停稳飞回时，不另起飞 */
+        if (!document.hidden && !flying && !scrolling && inSafeZone(toViewport(current))) flee();
         scheduleWander(false);
       }, first ? rnd(3000, 6000) : rnd(8000, 18000));
     }
