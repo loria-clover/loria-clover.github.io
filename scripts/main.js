@@ -286,7 +286,7 @@
     grid.innerHTML = '';
     grid.appendChild(fragments);
     // 手机端柱状图（照 are.ink 浏览器实测）：今年 1–12 月聚合，每根柱子一个月，
-    // 红柱、零值灰短横、柱顶数字、月标签，无轴无图例。PC 端仍是上方热力图。
+    // 四叶草绿柱（主题色）、零值灰短横、柱顶数字、月标签，无轴无图例。PC 端仍是上方热力图。
     var bars = document.getElementById('heatmap-bars');
     if (bars) {
       var year = today.getFullYear();

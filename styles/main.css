@@ -2358,7 +2358,7 @@ html[data-theme="dark"]{--dl-amber:#e8b26a;--dl-amber-soft:#3a2f1e;--dl-red:#f08
 
 
 /* 闪念频率两端分开（照 are.ink 浏览器实测，2026-12-19）：
-   PC 热力图保持不变；手机按 1–12 月聚合的柱状图——红柱、零值灰短横、
+   PC 热力图保持不变；手机按 1–12 月聚合的柱状图——四叶草绿柱（跟随主题色 --accent）、零值灰短横、
    柱顶数字、月标签，无轴线、无图例。 */
 .heatmap-bars{display:none}
 .heatmap-title-mobile{display:none}
@@ -2371,9 +2371,8 @@ html[data-theme="dark"]{--dl-amber:#e8b26a;--dl-amber-soft:#3a2f1e;--dl-red:#f08
   .heatmap-bars{display:flex;align-items:flex-end;gap:4px;height:112px;padding:0 2px}
   .heatmap-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
   .heatmap-bar-num{font-size:11px;line-height:16px;height:16px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-  .heatmap-bar{display:block;width:62%;max-width:20px;border-radius:3px 3px 0 0;background:#d93a2b}
+  .heatmap-bar{display:block;width:62%;max-width:20px;border-radius:3px 3px 0 0;background:var(--accent)}
   .heatmap-bar-col.is-zero .heatmap-bar{width:72%;max-width:22px;border-radius:2px;background:#c9c4bb}
-  html[data-theme="dark"] .heatmap-bar{background:#e8544a}
   html[data-theme="dark"] .heatmap-bar-col.is-zero .heatmap-bar{background:#5a564e}
   .heatmap-bar-label{font-size:10px;line-height:16px;height:16px;margin-top:5px;color:var(--ink-soft);white-space:nowrap}
 }
