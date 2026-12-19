@@ -285,23 +285,26 @@
     }
     grid.innerHTML = '';
     grid.appendChild(fragments);
-    // 手机端柱状图（照 are.ink）：最近 30 天，每根柱子一天，高度=当天条数
+    // 手机端柱状图（照 are.ink 浏览器实测）：今年 1–12 月聚合，每根柱子一个月，
+    // 红柱、零值灰短横、柱顶数字、月标签，无轴无图例。PC 端仍是上方热力图。
     var bars = document.getElementById('heatmap-bars');
     if (bars) {
-      var days = [], max = 1;
-      for (var j = 29; j >= 0; j--) {
-        var d = new Date(today); d.setDate(today.getDate() - j);
-        var key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-        var c = counts[key] || 0; if (c > max) max = c;
-        days.push({key:key, c:c, label:(d.getMonth()+1)+'/'+d.getDate()});
-      }
-      bars.innerHTML = days.map(function(x,i){
-        var h = x.c === 0 ? 3 : Math.max(10, Math.round(x.c / max * 64));
-        var lab = (i % 7 === 0 || i === 29) ? x.label : '';
-        return '<div class="heatmap-bar-col" title="'+x.key+' · '+x.c+' 条">'
-          + (x.c ? '<span class="heatmap-bar-num">'+x.c+'</span>' : '<span class="heatmap-bar-num"></span>')
-          + '<span class="heatmap-bar" style="height:'+h+'px"></span>'
-          + '<span class="heatmap-bar-label">'+lab+'</span></div>';
+      var year = today.getFullYear();
+      var months = [0,0,0,0,0,0,0,0,0,0,0,0], max = 1;
+      Object.keys(counts).forEach(function (key) {
+        var parts = key.split('-');
+        if (parseInt(parts[0], 10) !== year) return;
+        var m = parseInt(parts[1], 10) - 1;
+        if (m < 0 || m > 11) return;
+        months[m] += counts[key];
+        if (months[m] > max) max = months[m];
+      });
+      bars.innerHTML = months.map(function (c, i) {
+        var h = c === 0 ? 3 : Math.max(8, Math.round(c / max * 72));
+        return '<div class="heatmap-bar-col' + (c === 0 ? ' is-zero' : '') + '" title="' + year + ' 年 ' + (i + 1) + ' 月 · ' + c + ' 条">'
+          + '<span class="heatmap-bar-num">' + (c ? c : '') + '</span>'
+          + '<span class="heatmap-bar" style="height:' + h + 'px"></span>'
+          + '<span class="heatmap-bar-label">' + (i + 1) + '月</span></div>';
       }).join('');
     }
   }
