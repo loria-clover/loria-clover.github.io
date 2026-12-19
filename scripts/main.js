@@ -272,18 +272,20 @@
     var fragments = document.createDocumentFragment();
     var cur = new Date(startSunday);
     for (var i = 0; i < totalDays; i++) {
-      var iso = cur.toISOString().slice(0, 10);
+      var iso = cur.getFullYear() + '-' + String(cur.getMonth()+1).padStart(2,'0') + '-' + String(cur.getDate()).padStart(2,'0');
       var n = counts[iso] || 0;
       var level = n === 0 ? 0 : (n === 1 ? 1 : (n === 2 ? 2 : (n <= 4 ? 3 : 4)));
       var cell = document.createElement('div');
       cell.className = 'heatmap-cell';
       if (level > 0) cell.setAttribute('data-level', String(level));
-      cell.title = iso + (n > 0 ? '·' + n + ' 条' : '');
+      if (cur > today) cell.style.visibility = 'hidden';
+      cell.title = iso + (n > 0 ? ' · ' + n + ' 条' : '');
       fragments.appendChild(cell);
       cur.setDate(cur.getDate() + 1);
     }
     grid.innerHTML = '';
     grid.appendChild(fragments);
+    var wrap = grid.closest('.heatmap'); if (wrap) wrap.scrollLeft = wrap.scrollWidth;
   }
 
   /* ---------- 7. 全屏搜索 ---------- */
