@@ -48,7 +48,7 @@
 
 每天筛官方免费福利：入口、步骤、坑与时效写清楚
 
-- [羊毛日报 · 第 4 期：GOG 今天 22 点截止，超算互联网 1000 万 Token 年底收口](https://loria.are.ink/post/deals-04/): 羊毛日报第4期：GOG《Circle Empires》今天22点截止、Epic《Graveyard Keeper》、超算互联网1000万Token、硅基流动免费模型、火山方舟安心体验、华为码道积分、You.com $100、Cerebras $5、Cohere与Junie Lite，附官方入口、步骤与绑卡风险。
+- [羊毛日报 · 第 4 期：iOS 两款游戏完整解锁限免，超算互联网 1000 万 Token 年底收口](https://loria.are.ink/post/deals-04/): 羊毛日报第4期：iOS《Sparky: Worlds of Auralis》完整版与《Musea》名画包解锁限免、超算互联网1000万Token、硅基流动免费模型、火山方舟安心体验、华为码道积分、You.com $100、Cerebras $5、Cohere与Junie Lite，附官方入口、步骤与绑卡风险。
 - [羊毛日报 · 第 3 期：今晚先领两款游戏，七牛每日 1 亿 Token 只剩 11 天](https://loria.are.ink/post/deals-03/): 羊毛日报第3期：Epic《1000xRESIST》与 Steam《Vampire Party》今晚截止，七牛云 Conatus 每日1亿Token、商汤公测免费、OpenRouter/Gemini/Copilot/Workers AI 免费档、AWS $200 与微软创业额度，附官方入口、步骤与绑卡风险。
 - [羊毛日报 · 第 2 期：年底前先领 Token 包，GOG 限免到周一](https://loria.are.ink/post/deals-02/): 羊毛日报第2期：10条官方核验福利——腾讯云TokenHub、阿里云百炼、百度千帆、智谱免费Flash、Groq免费档、GOG与Epic限免、Cloudflare与AWS创业额度、ElevenLabs语音 grant，附领取步骤、绑卡风险与截止时间。
 - [羊毛日报 · 第 1 期：免费永久服务器领跑，Epic 今晚截止](https://loria.are.ink/post/deals-01/): 羊毛日报第1期：10条官方核验福利——Oracle免费永久服务器、云体验金、Epic限免、视频与语音额度、学生域名、免费课程，附领取步骤、绑卡风险与截止时间。
