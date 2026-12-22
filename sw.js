@@ -1,7 +1,7 @@
 /* Loria 的小屋 service worker 🍀
    克制缓存：静态资源 cache-first，页面 network-first，离线兜底。
    不缓存评论 API（跨域请求直接放行）。 */
-const CACHE = 'loria-clover-v2';
+const CACHE = 'loria-clover-v3';
 const PRECACHE = ['/', '/offline.html', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png'];
 
@@ -22,6 +22,11 @@ self.addEventListener('fetch', (e) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // 评论 API 等跨域不缓存
+
+  if (url.pathname.startsWith('/.well-known/') ||
+      url.pathname.startsWith('/agent-md/') || url.searchParams.has('q') ||
+      ['/search-index.json','/openapi.json','/llms.txt'].includes(url.pathname) ||
+      (request.headers.get('accept') || '').includes('text/markdown')) return;
 
   if (request.mode === 'navigate') {
     e.respondWith(

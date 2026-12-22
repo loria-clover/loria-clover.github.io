@@ -1,0 +1,126 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Loria 的小屋 · 公开搜索",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://loria.are.ink"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/.well-known/search": {
+      "get": {
+        "operationId": "searchLoria",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "example": "MCP"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Markdown 摘录与出处，空查询返回使用说明和最近文章，无命中返回提示",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "查询、数量或请求体不合法"
+          },
+          "413": {
+            "description": "请求体超过 8192 字节"
+          },
+          "503": {
+            "description": "检索索引暂不可用"
+          }
+        }
+      },
+      "post": {
+        "operationId": "searchLoriaByBody",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 5
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string",
+                "maxLength": 500
+              }
+            },
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "q"
+                ],
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Markdown 摘录与出处，空查询返回使用说明和最近文章，无命中返回提示",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "查询、数量或请求体不合法"
+          },
+          "413": {
+            "description": "请求体超过 8192 字节"
+          },
+          "503": {
+            "description": "检索索引暂不可用"
+          }
+        }
+      }
+    }
+  }
+}

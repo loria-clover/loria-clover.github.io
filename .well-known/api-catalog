@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://loria.are.ink/.well-known/search",
+      "service-desc": [
+        {
+          "href": "https://loria.are.ink/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://loria.are.ink/.well-known/search",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}

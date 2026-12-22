@@ -23,5 +23,6 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-# LLM 入口: https://loria.are.ink/llms.txt
-# Agent 搜索: https://loria.are.ink/.well-known/search?q={query}
+# Agent guide: https://loria.are.ink/llms.txt
+# Agent search: https://loria.are.ink/.well-known/search?q={query}
+# Agent index: https://loria.are.ink/search-index.json

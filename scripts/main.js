@@ -378,6 +378,14 @@
       if (entry.content && entry.content.toLowerCase().indexOf(ql) >= 0) s += 1;
       return s;
     }
+    // Loria 搜索深链；先设置输入值再加载索引。
+    const initialQuery = new URL(location.href).searchParams.get('q')
+    if (location.pathname === '/' && initialQuery && initialQuery.trim() && input) {
+      input.value = initialQuery.trim().slice(0, 500)
+      open()
+      if (index) doSearch(input.value)
+    }
+
     function doSearch(q) {
       activeIndex = -1;
       if (!q || !q.trim()) return render([]);
