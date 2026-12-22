@@ -329,6 +329,11 @@
     }
     function close() {
       modal.classList.remove('is-open');
+      const url = new URL(location.href)
+      if (url.pathname === '/' && initialQuery && url.searchParams.get('q') === initialQuery) {
+        url.searchParams.delete('q')
+        history.replaceState(history.state, '', url)
+      }
       document.body.style.overflow = '';
       input.value = '';
       activeIndex = -1;
