@@ -46,6 +46,7 @@
 
 每天扫X/GitHub/官方文档，五维评分80+才推荐；周日晚周刊复盘
 
+- [每日升级 · 第 6 期：排行榜被投毒了，先把 skill 来源查一遍](https://loria.are.ink/post/daily-upgrade-06/): 每日升级第6期：5条81分以上推荐——约一万个假skill霸占skills.sh排行榜的供应链投毒与自查清单、Claude项目互发消息、tastelab先选草图再建、transitions.dev动效库、/big-bets排优先级，附五维评分。
 - [每日升级 · 第 5 期：模型换代了，先把 effort 设回去](https://loria.are.ink/post/daily-upgrade-05/): 每日升级第5期：5条81分以上推荐——Opus/Sonnet 5.6与假期双倍额度、html-canvas原型对比画布、prompting-ui-mcp三档截图检查、FDE五层工具箱、mocktrap质量门，附五维评分。
 - [每日升级 · 第 4 期：先把「不要什么」写清楚，再让 Agent 动手](https://loria.are.ink/post/daily-upgrade-04/): 每日升级第4期：5条83分以上推荐——noslop去油腻清单、可判定设计规则、MCP技能正式可用、Orca并行方案、Archify方案图，附五维评分。
 - [每日升级周刊 · 第 1 期：15 条推荐里，真正落地的只有 1 条](https://loria.are.ink/post/daily-upgrade-weekly-01/): 每日升级周刊第1期：复盘前3期15条推荐，Impeccable文档版真落地并跑出首页critique 23/32，两条忽略、两条待本地试用，羊毛日报3期30条与流水线执行证据一并复盘，下周筛选标准收紧同赛道去重。
@@ -57,6 +58,7 @@
 
 每天筛官方免费福利：入口、步骤、坑与时效写清楚
 
+- [羊毛日报 · 第 6 期：开源维护者先申请：6 个月 Ultra 与 ChatGPT Pro](https://loria.are.ink/post/deals-06/): 羊毛日报第6期：Claude for Open Source 6个月免费Ultra与Codex for Open Source 6个月ChatGPT Pro申请，OpenHands $100额度，iOS《Glass & Island》限免与《Plan90》免费到年底，Voyage AI每模型200M Token、Modal每月$30算力、Lightning AI免费Studio、Oracle Always Free与Gamma 400 credits，附官方入口、步骤与绑卡风险。
 - [羊毛日报 · 第 5 期：微信小程序 10 亿 Token 年底截止，iOS 三款限免先领](https://loria.are.ink/post/deals-05/): 羊毛日报第5期：iOS《Three Routes》终身版与《Markdown Master》本体、《Idyoma》终身Premium限免，微信小程序成长计划10亿Token年底截止，AMD $100 GPU额度、NVIDIA NIM、模力方舟、Runway、Fish Audio与Figma AI credits，附官方入口、步骤与绑卡风险。
 - [羊毛日报 · 第 4 期：iOS 两款游戏完整解锁限免，超算互联网 1000 万 Token 年底收口](https://loria.are.ink/post/deals-04/): 羊毛日报第4期：iOS《Sparky: Worlds of Auralis》完整版与《Musea》名画包解锁限免、超算互联网1000万Token、硅基流动免费模型、火山方舟安心体验、华为码道积分、You.com $100、Cerebras $5、Cohere与Junie Lite，附官方入口、步骤与绑卡风险。
 - [羊毛日报 · 第 3 期：今晚先领两款游戏，七牛每日 1 亿 Token 只剩 11 天](https://loria.are.ink/post/deals-03/): 羊毛日报第3期：Epic《1000xRESIST》与 Steam《Vampire Party》今晚截止，七牛云 Conatus 每日1亿Token、商汤公测免费、OpenRouter/Gemini/Copilot/Workers AI 免费档、AWS $200 与微软创业额度，附官方入口、步骤与绑卡风险。
