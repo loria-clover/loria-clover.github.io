@@ -2436,3 +2436,11 @@ html[data-theme="dark"] .firefly.is-lit{opacity:1;filter:drop-shadow(0 0 8px rgb
    第一行没排满就断。卡片与详情页标题（.post-title/.dl-title/.up-title 同因）全宽度改自然换行排满整行；
    长英文单词靠 overflow-wrap 断，不溢出。 */
 .post-card-title,.post-title,.dl-title,.up-title{text-wrap:wrap;overflow-wrap:break-word}
+
+/* 评论回复第二行缩进（2026-12-23 Eliauk 截图反馈）：Waline 官方
+   .wl-reply-to{float:left}，@标记浮动高度略超一行，侵入第二行
+   把正文顶右、第三行才恢复。改行内排版，@与正文同流，
+   各行左对齐无缩进。 */
+.post-comments .wl-card .wl-content .wl-reply-to{float:none;display:inline;margin-right:.5em}
+.post-comments .wl-card .wl-content:has(>.wl-reply-to)>div{display:inline}
+.post-comments .wl-card .wl-content:has(>.wl-reply-to)>div>p:first-child{display:inline}
