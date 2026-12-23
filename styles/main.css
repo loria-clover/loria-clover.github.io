@@ -2430,3 +2430,9 @@ html[data-theme="dark"] .firefly.is-lit{opacity:1;filter:drop-shadow(0 0 8px rgb
 .links-opml a:hover{border-color:var(--accent)}
 .links-opml span{color:var(--ink-soft);font-size:13px}
 @media (max-width:640px){.links-opml{margin-top:-12px}.links-opml span{flex-basis:100%}}
+
+/* 卡片标题过早换行（2026-12-23 Eliauk PC 反馈）：v2 的
+   text-wrap:balance 在 PC 仍生效，会把长标题两行拉成等长、
+   第一行没排满就断。卡片标题全宽度改自然换行排满整行；
+   长英文单词靠 overflow-wrap 断，不溢出。 */
+.post-card-title{text-wrap:wrap;overflow-wrap:break-word}
