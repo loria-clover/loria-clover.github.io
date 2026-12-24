@@ -1,0 +1,37 @@
+/* Loria 的小屋 PWA 下拉刷新指示器 🍀（基础：Alano pwa-refresh，配色走小屋变量） */
+/* 保留本地 overscroll 回弹；支持的浏览器不再叠加自带下拉刷新 */
+html.loria-ptr-enabled { overscroll-behavior-y: contain; }
+
+.loria-ptr {
+  position: fixed; z-index: 60;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50%; width: 28px; height: 28px;
+  pointer-events: none;
+  color: var(--ink-soft, #998366);
+  opacity: 0; visibility: hidden;
+  transform: translate(-50%, -24px);
+  transition: opacity .14s ease, transform .2s ease, visibility .2s;
+  --progress: 0;
+}
+.loria-ptr.is-active {
+  visibility: visible; opacity: 1;
+  transform: translate(-50%, calc(-24px + var(--progress) * 24px));
+  transition: none;
+}
+.loria-ptr svg { display: block; width: 100%; height: 100%; }
+.loria-ptr.is-ready { color: var(--accent, #4a7c59); }
+.loria-ptr.is-loading svg {
+  animation: loria-ptr-spin .9s steps(12, end) infinite;
+  transform-origin: center;
+}
+@keyframes loria-ptr-spin { to { transform: rotate(360deg); } }
+
+.loria-ptr-status {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loria-ptr, .loria-ptr.is-active { transition: none; }
+  .loria-ptr.is-loading svg { animation: none; }
+}
