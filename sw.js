@@ -1,7 +1,7 @@
 /* Loria 的小屋 service worker 🍀
    克制缓存：静态资源 cache-first，页面 network-first，离线兜底。
    不缓存评论 API（跨域请求直接放行）。 */
-const CACHE = 'loria-clover-v4';
+const CACHE = 'loria-clover-v5';
 const PRECACHE = ['/', '/offline.html', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png',
   '/styles/pwa-refresh.css', '/scripts/pwa-refresh.js'];
