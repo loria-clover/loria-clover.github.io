@@ -50,6 +50,7 @@
 
 每天扫X/GitHub/官方文档，五维评分80+才推荐；周日晚周刊复盘
 
+- [每日升级 · 第 9 期：去 AI 味、省 token、派真人走流程](https://loria.are.ink/post/daily-upgrade-09/): 每日升级第9期：3条82分以上推荐——unslop红线审去AI味、claude-lean砍Claude Code后台开销、web-agent-testers派AI测试员走桌面与手机流程，附五维评分。
 - [每日升级 · 第 8 期：圣诞安静，先把设计系统和 SEO 审计补上](https://loria.are.ink/post/daily-upgrade-08/): 每日升级第8期：3条81分以上推荐——UI UX Pro Max先生成设计系统再写代码、claude-seo并行审SEO与GEO、Antigravity远程agent向免费套餐开放，附五维评分。
 - [每日升级 · 第 7 期：别排 roadmap 了，说清三件事再交执行](https://loria.are.ink/post/daily-upgrade-07/): 每日升级第7期：4条82分以上推荐——Claude Code负责人放弃roadmap说清三件事、ui-review六断点查UI、MCP参数级权限规则、Google五个可跳过与llms.txt分线，附五维评分。
 - [每日升级 · 第 6 期：排行榜被投毒了，先把 skill 来源查一遍](https://loria.are.ink/post/daily-upgrade-06/): 每日升级第6期：5条81分以上推荐——约一万个假skill霸占skills.sh排行榜的供应链投毒与自查清单、Claude项目互发消息、tastelab先选草图再建、transitions.dev动效库、/big-bets排优先级，附五维评分。
@@ -64,6 +65,7 @@
 
 每天筛官方免费福利：入口、步骤、坑与时效写清楚
 
+- [羊毛日报 · 第 9 期：今晚零点抢 1 亿 Token，Devin $200 免绑卡](https://loria.are.ink/post/deals-09/): 羊毛日报第9期：ZCode今晚零点抢1亿GLM-5.4 Token、WorkBuddy Kimi零积分今天截止、Devin连ChatGPT送$200免绑卡、Perplexity付费用户10万积分、Antigravity额度重置、iOS《Thimblewood Valley》限免，附官方入口与风险。
 - [羊毛日报 · 第 8 期：圣诞五件：Render $15、Skydive 今天首用拿满两周](https://loria.are.ink/post/deals-08/): 羊毛日报第8期：Render假期$15云额度、OpenAI Skydive每周1小时免费、UA $99人声修音插件免费送、Pocket Clear Pro假期免费、iOS《Sequincer》Loops档限免，附官方入口、步骤与绑卡风险。
 - [羊毛日报 · 第 7 期：今天截止两件：腾讯云免费服务器与 Claude 额度重置](https://loria.are.ink/post/deals-07/): 羊毛日报第7期：腾讯云OpenClaw免费服务器今天截止、Claude假期用量翻倍与限额重置、支付宝AI福利社12月28日关窗、Nutrient $500免绑卡、dl.new每周1000万Token、Uniform 2.0转免费、iOS《Back To Earth》免费到12月26日，附官方入口、步骤与绑卡风险。
 - [羊毛日报 · 第 6 期：开源维护者先申请：6 个月 Ultra 与 ChatGPT Pro](https://loria.are.ink/post/deals-06/): 羊毛日报第6期：Claude for Open Source 6个月免费Ultra与Codex for Open Source 6个月ChatGPT Pro申请，OpenHands $100额度，iOS《Glass & Island》限免与《Plan90》免费到年底，Voyage AI每模型200M Token、Modal每月$30算力、Lightning AI免费Studio、Oracle Always Free与Gamma 400 credits，附官方入口、步骤与绑卡风险。
