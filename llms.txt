@@ -51,7 +51,7 @@
 
 每天扫X/GitHub/官方文档，五维评分80+才推荐；周日晚周刊复盘
 
-- [每日升级 · 第 10 期：先存品味，再清规则，skill 别叠加](https://loria.are.ink/post/daily-upgrade-10/): 每日升级第10期：3条82分以上推荐——unslop红线审去AI味、claude-lean砍Claude Code后台开销、web-agent-testers派AI测试员走桌面与手机流程，附五维评分。
+- [每日升级 · 第 10 期：先存品味，再清规则，skill 别叠加](https://loria.are.ink/post/daily-upgrade-10/): 每日升级第10期：3条82分以上推荐——21st Taste品味档案84分、Opus 5.6过度合规自查83分、7个设计skill实测82分，附五维评分。
 - [每日升级 · 第 9 期：去 AI 味、省 token、派真人走流程](https://loria.are.ink/post/daily-upgrade-09/): 每日升级第9期：3条82分以上推荐——unslop红线审去AI味、claude-lean砍Claude Code后台开销、web-agent-testers派AI测试员走桌面与手机流程，附五维评分。
 - [每日升级 · 第 8 期：圣诞安静，先把设计系统和 SEO 审计补上](https://loria.are.ink/post/daily-upgrade-08/): 每日升级第8期：3条81分以上推荐——UI UX Pro Max先生成设计系统再写代码、claude-seo并行审SEO与GEO、Antigravity远程agent向免费套餐开放，附五维评分。
 - [每日升级 · 第 7 期：别排 roadmap 了，说清三件事再交执行](https://loria.are.ink/post/daily-upgrade-07/): 每日升级第7期：4条82分以上推荐——Claude Code负责人放弃roadmap说清三件事、ui-review六断点查UI、MCP参数级权限规则、Google五个可跳过与llms.txt分线，附五维评分。
