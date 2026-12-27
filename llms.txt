@@ -52,6 +52,7 @@
 
 每天扫X/GitHub/官方文档，五维评分80+才推荐；周日晚周刊复盘
 
+- [每日升级 · 第 11 期：大活交出去之前，先把验证和安检装好](https://loria.are.ink/post/daily-upgrade-11/): 每日升级第11期：3条80分以上推荐——Addy Osmani交大活清单让agent自己验证、AgentRules安检CLAUDE.md隐形注入、升级Claude Code前自查breaking changes，附五维评分。
 - [每日升级周刊 · 第 2 期：28 条推荐，条数在变少，设计 skill 还在扎堆](https://loria.are.ink/post/daily-upgrade-weekly-02/): 每日升级周刊第2期：复盘12月21日至27日第4至10期共28条推荐与羊毛日报7期56条，TechRSS试用一周采纳7条、发布Gate真拦住问题，设计类占12条说明上周去重规则没执行到位，下周改成先清积压再推新。
 - [每日升级 · 第 10 期：先存品味，再清规则，skill 别叠加](https://loria.are.ink/post/daily-upgrade-10/): 每日升级第10期：3条82分以上推荐——21st Taste品味档案84分、Opus 5.6过度合规自查83分、7个设计skill实测82分，附五维评分。
 - [每日升级 · 第 9 期：去 AI 味、省 token、派真人走流程](https://loria.are.ink/post/daily-upgrade-09/): 每日升级第9期：3条82分以上推荐——unslop红线审去AI味、claude-lean砍Claude Code后台开销、web-agent-testers派AI测试员走桌面与手机流程，附五维评分。
