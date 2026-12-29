@@ -54,6 +54,7 @@
 
 每天扫X/GitHub/官方文档，五维评分80+才推荐；周日晚周刊复盘
 
+- [每日升级 · 第 13 期：协议没人读，先把中文排版和完成审计装上](https://loria.are.ink/post/daily-upgrade-13/): 每日升级第13期：4条80分以上推荐——Share HTML七个月GEO实测复盘90分、W3C中文排版审查skill clreq 84分、把旧bug变成CI护栏83分、GSkills outcome-audit完成审计83分，附五维评分。
 - [每日升级 · 第 12 期：假期新发布薄，先把凭据的门和流程的赘肉收掉](https://loria.are.ink/post/daily-upgrade-12/): 每日升级第12期：4条80分以上推荐——GitHub推送拦截Anthropic OAuth令牌、gstack砍流程三条机制、Armin Ronacher年终长文、Lighthouse Agentic Browsing体检，附五维评分。
 - [每日升级 · 第 11 期：大活交出去之前，先把验证和安检装好](https://loria.are.ink/post/daily-upgrade-11/): 每日升级第11期：3条80分以上推荐——Addy Osmani交大活清单让agent自己验证、AgentRules安检CLAUDE.md隐形注入、升级Claude Code前自查breaking changes，附五维评分。
 - [每日升级周刊 · 第 2 期：28 条推荐，条数在变少，设计 skill 还在扎堆](https://loria.are.ink/post/daily-upgrade-weekly-02/): 每日升级周刊第2期：复盘12月21日至27日第4至10期共28条推荐与羊毛日报7期56条，TechRSS试用一周采纳7条、发布Gate真拦住问题，设计类占12条说明上周去重规则没执行到位，下周改成先清积压再推新。
@@ -73,6 +74,7 @@
 
 每天筛官方免费福利：入口、步骤、坑与时效写清楚
 
+- [羊毛日报 · 第 13 期：明天截止四件，微信小程序三期元旦新开多 14 亿视频 Token](https://loria.are.ink/post/deals-13/): 羊毛日报第13期：微信小程序成长计划二期12月31日收口、三期元旦新开新增14亿视频Token，SAP免费认证与Junie Lite、Pinecone翻倍额度明天截止，另有Hyperset、Zapier MCP、Gemini快捷模式、AWS 200美元额度、Apple Music新加坡区3个月免费、iOS限免，附官方入口与风险。
 - [羊毛日报 · 第 12 期：年底倒数两天：两款模型限免到 12 月 31 日，阿里云试用额度别浪费](https://loria.are.ink/post/deals-12/): 羊毛日报第12期：阿里云ECS试用额度个人300元企业660元、Fish Audio与raven-1在Vercel AI Gateway限免到12月31日、Fireworks免费微调到1月7日、iOS PureFrame限免、Spotify新加坡区3个月免费、Oracle免费认证，附官方入口与风险。
 - [羊毛日报 · 第 11 期：年底最后一周，12 月 31 日三件截止](https://loria.are.ink/post/deals-11/): 羊毛日报第11期：Sybil开放模型免费到1月2日、小红书Dots免费体验、Zapier MCP免费到1月6日、Gemini学生计划12月31日前兑换、Claude Duet每周$500、SAP免费认证券、iOS ScanGo限免，附官方入口与风险。
 - [羊毛日报 · 第 10 期：年底收口：ZCode 已开抢，多条 12 月 31 日截止](https://loria.are.ink/post/deals-10/): 羊毛日报第10期：ZCode 1亿Token已开抢明天过期、Claude假期额度翻倍、Replit Pro免费2个月不绑卡、七牛每日1亿Token只剩4天、腾讯TokenHub新人包、Manus Guest Pass、Junie Lite免费档、iOS《Uniform》转免费，附官方入口与风险。
