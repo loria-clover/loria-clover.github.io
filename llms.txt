@@ -56,6 +56,7 @@
 
 每天扫X/GitHub/官方文档，五维评分80+才推荐；周日晚周刊复盘
 
+- [每日升级 · 第 15 期：元旦先别从零造按钮，给流程装审批门](https://loria.are.ink/post/daily-upgrade-15/): 每日升级第15期：5条80分以上推荐——OpenDesign MCP先查组件库88分、AWS AI-DLC审批门86分、Qwen Code 0.35.1工作流预览84分、cursor/plugins自动合并门82分、Robin Review自带Key审PR 80分，附五维评分。
 - [每日升级 · 第 14 期：先擦掉界面的 AI 味，再审计记忆和引用](https://loria.are.ink/post/daily-upgrade-14/): 每日升级第14期：5条80分以上推荐——unslop-ui 50道界面检查88分、/doctor prompt-audit查自动记忆85分、Search Console生成式AI点击报告83分、sandbox.filesystem.ask 82分、agent-skills 0.6.22修指令bug 80分，附五维评分。
 - [每日升级 · 第 13 期：协议没人读，先把中文排版和完成审计装上](https://loria.are.ink/post/daily-upgrade-13/): 每日升级第13期：4条80分以上推荐——Share HTML七个月GEO实测复盘90分、W3C中文排版审查skill clreq 84分、把旧bug变成CI护栏83分、GSkills outcome-audit完成审计83分，附五维评分。
 - [每日升级 · 第 12 期：假期新发布薄，先把凭据的门和流程的赘肉收掉](https://loria.are.ink/post/daily-upgrade-12/): 每日升级第12期：4条80分以上推荐——GitHub推送拦截Anthropic OAuth令牌、gstack砍流程三条机制、Armin Ronacher年终长文、Lighthouse Agentic Browsing体检，附五维评分。
