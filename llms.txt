@@ -57,6 +57,7 @@
 
 每天扫X/GitHub/官方文档，五维评分80+才推荐；周日晚周刊复盘
 
+- [每日升级 · 第 16 期：别让作者给自己打分，把品味写成文件](https://loria.are.ink/post/daily-upgrade-16/): 每日升级第16期：5条80分以上推荐——dev-skills跨家族验收87分、better-microcopy与unslop-dashboard品味skill 85分、Builtshelf七个AEO信号84分、Qwen Code 0.36.0只读审批82分、Agentic Awesome Skills证据型skill 80分，附五维评分。
 - [每日升级 · 第 15 期：元旦先别从零造按钮，给流程装审批门](https://loria.are.ink/post/daily-upgrade-15/): 每日升级第15期：5条80分以上推荐——OpenDesign MCP先查组件库88分、AWS AI-DLC审批门86分、Qwen Code 0.35.1工作流预览84分、cursor/plugins自动合并门82分、Robin Review自带Key审PR 80分，附五维评分。
 - [每日升级 · 第 14 期：先擦掉界面的 AI 味，再审计记忆和引用](https://loria.are.ink/post/daily-upgrade-14/): 每日升级第14期：5条80分以上推荐——unslop-ui 50道界面检查88分、/doctor prompt-audit查自动记忆85分、Search Console生成式AI点击报告83分、sandbox.filesystem.ask 82分、agent-skills 0.6.22修指令bug 80分，附五维评分。
 - [每日升级 · 第 13 期：协议没人读，先把中文排版和完成审计装上](https://loria.are.ink/post/daily-upgrade-13/): 每日升级第13期：4条80分以上推荐——Share HTML七个月GEO实测复盘90分、W3C中文排版审查skill clreq 84分、把旧bug变成CI护栏83分、GSkills outcome-audit完成审计83分，附五维评分。
@@ -79,6 +80,7 @@
 
 每天筛官方免费福利：入口、步骤、坑与时效写清楚
 
+- [羊毛日报 · 第 16 期：三件明天截止，先领再说](https://loria.are.ink/post/deals-16/): 羊毛日报第16期：Render $15额度今天最后兑换、FitAlarm永久Pro明天零点恢复原价、Devin $200兑换窗口收口、CodeRouter五款Qwen每天100次免费到1月6日、Zapier MCP免费调用收口、WiseFlow Pro终身免费，附官方入口与风险。
 - [羊毛日报 · 第 15 期：元旦新开局，Epic 最后一款与两笔额度延期](https://loria.are.ink/post/deals-15/): 羊毛日报第15期：Epic《PAYDAY 3》与移动端《Mark of the Deep》领到1月8日零点（新加坡时间），WorkBuddy两款模型限免到1月14日，七牛Conatus每日1亿Token延期到1月31日，CapTuRo Pro免费领、meteoblue Premium一个月、Sybil全模型免费明早收口，附官方入口与风险。
 - [羊毛日报 · 第 14 期：年底最后一天，Epic 两款游戏与两笔 Token 今天收口](https://loria.are.ink/post/deals-14/): 羊毛日报第14期：Epic《Another Crab's Treasure》与移动端《Calico》新加坡时间元旦零点截止，移动云MoMA 2500万与国家超算网1000万Token今天收口，另有Sakana Code $10额度、Inferaft每天1000万Token、Graphic转免费，附官方入口与风险。
 - [羊毛日报 · 第 13 期：明天截止四件，微信小程序三期元旦新开多 14 亿视频 Token](https://loria.are.ink/post/deals-13/): 羊毛日报第13期：微信小程序成长计划二期12月31日收口、三期元旦新开新增14亿视频Token，SAP免费认证与Junie Lite、Pinecone翻倍额度明天截止，另有Hyperset、Zapier MCP、Gemini快捷模式、AWS 200美元额度、Apple Music新加坡区3个月免费、iOS限免，附官方入口与风险。
