@@ -548,7 +548,8 @@ html[data-theme="dark"] .site-controls .icon-sun { display: inline; }
   background: var(--paper-2);
   color: var(--ink-2);
   border-radius: 0 var(--radius) var(--radius) 0;
-  font-style: italic;
+  /* 中文字体无真斜体,强行倾斜笔画发虚;引文靠竖线+底色+字色区分(陈知予 2027-01-01 评论) */
+  font-style: normal;
 }
 .post-content blockquote p { margin: var(--space-2) 0; }
 
