@@ -405,7 +405,7 @@
     // 已登录时点头像/昵称（官方会开 /ui/profile）也改去新后台
     const _open = window.open.bind(window);
     window.open = function(url, ...rest) {
-      if (typeof url === 'string' && url.includes('loria-waline.vercel.app/ui')) {
+      if (typeof url === 'string' && url.includes('loria-comments.pages.dev/ui')) {
         openAdmin();
         return null;
       }
@@ -550,7 +550,7 @@
     new MutationObserver(polish).observe(walineBox, { childList: true, subtree: true });
     init({
       el: '#waline',
-      serverURL: 'https://loria-waline.vercel.app',
+      serverURL: 'https://loria-comments.pages.dev',
       path: window.location.pathname,
       lang: 'zh-CN',
       dark: 'html[data-theme="dark"]',
