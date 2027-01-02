@@ -2645,3 +2645,4 @@ img{max-width:100%;height:auto}
   .home-today,.home-hero,.home-memos{margin-bottom:32px}
   .home-memo-row{padding:11px 14px;gap:10px}
 }
+.post-card.is-journal .post-card-meta{gap:6px;font-size:12px;letter-spacing:.02em}
