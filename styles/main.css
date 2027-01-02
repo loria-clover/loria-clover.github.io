@@ -2606,18 +2606,25 @@ img{max-width:100%;height:auto}
 .home-sec-head span,.home-sec-head a{font-size:13px;color:var(--ink-soft);white-space:nowrap}
 .home-sec-head a:hover{color:var(--accent)}
 .home-today,.home-hero,.home-memos{margin:0 0 40px}
-.home-journal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.home-journal-card{display:block;border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;background:var(--paper);text-decoration:none;color:var(--ink)}
-.home-journal-card.is-upgrade{border-top:3px solid var(--up-green)}
-.home-journal-card.is-deals{border-top:3px solid var(--dl-amber)}
+/* 今日期刊=迷你报纸头版（2027-01-02 Eliauk：要像期刊）：
+   粗细双线报头、期号/日期信息行、居中刊名大字+英文小字、
+   本期标题作头条、小字栏+底部双线收尾。方角纸面，非信息卡。 */
+.home-journal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.home-journal-card{--hj:var(--up-green);position:relative;display:flex;flex-direction:column;text-align:center;border:1px solid var(--line);border-radius:4px;padding:22px 24px 20px;background:var(--paper);text-decoration:none;color:var(--ink)}
+.home-journal-card.is-deals{--hj:var(--dl-amber)}
 .home-journal-card:hover{background:var(--paper-2)}
-.home-journal-kicker{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.06em;margin:0 0 8px}
-.is-upgrade .home-journal-kicker{color:var(--up-green)}
-.is-deals .home-journal-kicker{color:var(--dl-amber)}
-.home-journal-kicker time{color:var(--ink-soft);font-weight:400;font-family:var(--font-mono)}
-.home-journal-card h3{font-size:18px;line-height:1.55;margin:0 0 10px;font-weight:700}
-.home-journal-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-2);margin:0}
-.home-journal-go{color:var(--accent);white-space:nowrap}
+.home-journal-card:hover .hj-headline{color:var(--hj)}
+/* 顶部双线：粗线在上、细线在下（报头经典） */
+.home-journal-card::before{content:"";position:absolute;left:24px;right:24px;top:14px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:3px}
+/* 底部双线：细线在上、粗线在下，与报头呼应 */
+.home-journal-card::after{content:"";position:absolute;left:24px;right:24px;bottom:12px;border-top:1px solid var(--ink);border-bottom:3px solid var(--ink);height:3px}
+.hj-info{display:flex;justify-content:space-between;gap:12px;margin:8px 0 14px;font-family:-apple-system,"PingFang SC",sans-serif;font-size:12px;letter-spacing:.08em;color:var(--ink-soft)}
+.hj-info time{font-family:var(--font-mono);letter-spacing:0;white-space:nowrap}
+.hj-name{display:block;font-family:var(--font-body);font-size:36px;font-weight:700;line-height:1.2;letter-spacing:.22em;text-indent:.22em;color:var(--hj)}
+.hj-en{display:block;margin:7px 0 0;font-family:-apple-system,"PingFang SC",sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.46em;text-indent:.46em;color:var(--ink-soft)}
+.hj-headline{margin:16px 0 0;padding-top:15px;border-top:1px solid var(--line);font-size:20px;line-height:1.55;font-weight:700;color:var(--ink)}
+.hj-meta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:auto;padding:14px 0 12px;font-family:-apple-system,"PingFang SC",sans-serif;font-size:12.5px;letter-spacing:.04em;color:var(--ink-2)}
+.hj-go{color:var(--hj);font-weight:700;white-space:nowrap}
 .home-hero-cover{display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--paper-2);margin:0 0 18px}
 .home-hero-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .home-hero-title{font-size:27px;line-height:1.45;margin:0 0 10px}
@@ -2638,9 +2645,11 @@ img{max-width:100%;height:auto}
 .post-card.is-journal .post-card-title{font-size:17px;margin:0;color:var(--ink-2)}
 .post-card.is-journal .post-card-meta{margin-bottom:4px}
 @media (max-width:640px){
-  .home-journal-grid{grid-template-columns:1fr}
-  .home-journal-card{padding:16px 18px 14px}
-  .home-journal-card h3{font-size:17px}
+  .home-journal-grid{grid-template-columns:1fr;gap:14px}
+  .home-journal-card{padding:20px 20px 18px}
+  .home-journal-card::before,.home-journal-card::after{left:20px;right:20px}
+  .hj-name{font-size:32px}
+  .hj-headline{font-size:19px}
   .home-hero-title{font-size:22px}
   .home-today,.home-hero,.home-memos{margin-bottom:32px}
   .home-memo-row{padding:11px 14px;gap:10px}
