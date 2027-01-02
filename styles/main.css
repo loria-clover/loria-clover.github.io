@@ -2570,3 +2570,17 @@ img{max-width:100%;height:auto}
   .up-field dd{font-size:15px;line-height:1.8}
   .up-bars{grid-template-columns:1fr}
 }
+
+/* 周刊区重设计（2027-01-02 Eliauk 截图指出）：
+   两卡贴在一起、右侧徽标悬空。改：卡片间距、左绿边、
+   徽标移入标题行右端、摘要限宽、箭头提示可点。 */
+.up-weekly{display:block;position:relative;border:1px solid var(--line);border-left:4px solid var(--up-green);border-radius:16px;padding:22px 26px 20px;margin:0 0 18px;background:var(--paper);text-decoration:none;color:var(--ink)}
+.up-weekly:hover{border-color:var(--up-green);background:var(--paper-2)}
+.up-weekly h2{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 10px;font-size:20px;line-height:1.45;color:var(--up-green)}
+.up-weekly p{margin:0;max-width:62ch;color:var(--ink-2);font-size:15.5px;line-height:1.85}
+.up-weekly-badge{flex:none;background:var(--up-green-soft);color:var(--up-green);font-family:-apple-system,"PingFang SC",sans-serif;font-weight:700;font-size:12.5px;border-radius:999px;padding:5px 14px;white-space:nowrap}
+@media (max-width:640px){
+  .up-weekly{padding:18px 20px 16px;margin-bottom:14px}
+  .up-weekly h2{flex-direction:column;gap:8px;font-size:18px}
+  .up-weekly p{font-size:15px;line-height:1.8}
+}
