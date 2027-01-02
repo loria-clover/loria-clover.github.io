@@ -2714,3 +2714,18 @@ img{max-width:100%;height:auto}
   .up-field dt,.dl-field dt{margin:0 0 6px;padding:0;font-size:13.5px}
   .up-field dd,.dl-field dd{font-size:15.5px;line-height:1.85}
 }
+
+/* 跳转链接按钮统一格式（2027-01-02 Eliauk：有大有小还换行）。
+   两期刊一致：一行一个、等高、名称左/域名右/箭头，不换行截断。 */
+.up-links,.dl-links{display:block;margin:14px 0 8px}
+.up-linkcard,.dl-linkcard{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;height:48px;padding:0 18px;margin:0 0 8px;border-radius:999px;font-size:14.5px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;text-decoration:none}
+.up-linkcard:last-child,.dl-linkcard:last-child{margin-bottom:0}
+.up-linkcard small,.dl-linkcard small{margin-left:auto;font-family:var(--font-mono);font-size:12px;font-weight:400;opacity:.7;white-space:nowrap}
+.up-linkcard::after,.dl-linkcard::after{content:"↗";font-size:13px;opacity:.8}
+.up-linkcard{border:1px solid var(--up-green);color:var(--up-green);background:transparent}
+.up-linkcard:hover{background:var(--up-green);color:#fff}
+.dl-linkcard{border:1px solid var(--dl-amber);color:var(--dl-amber);background:transparent}
+.dl-linkcard:hover{background:var(--dl-amber);color:#fff}
+@media (max-width:640px){
+  .up-linkcard,.dl-linkcard{height:46px;padding:0 16px;font-size:14px}
+}
