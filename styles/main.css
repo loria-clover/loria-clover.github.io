@@ -2706,3 +2706,11 @@ img{max-width:100%;height:auto}
   .hj-side{gap:8px}
   .hj-row .hj-meta{display:none}
 }
+
+/* 字段小标题独占一行（2027-01-02 Eliauk 手机截图：左侧空、右侧挤）。
+   手机端标签在上、正文满宽在下；桌面保持左标签列。 */
+@media (max-width:640px){
+  .up-field,.dl-field{display:block;padding:14px 0}
+  .up-field dt,.dl-field dt{margin:0 0 6px;padding:0;font-size:13.5px}
+  .up-field dd,.dl-field dd{font-size:15.5px;line-height:1.85}
+}
