@@ -2597,3 +2597,51 @@ img{max-width:100%;height:auto}
   .up-weekly-badge{position:static;display:inline-block;margin-top:12px}
   .up-weekly h2{padding-right:0}
 }
+
+/* 首页门厅（2027-01-02 Eliauk 批准）：今日期刊双卡 + 最新长文大卡
+   + 闪念横条，数据由 publish 后处理 home_patch() 每次现算注入；
+   列表期刊卡降一档为紧凑行。暖纸/clover 绿，减法，手机优先。 */
+.home-sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 14px}
+.home-sec-head h2{font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--accent);margin:0}
+.home-sec-head span,.home-sec-head a{font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.home-sec-head a:hover{color:var(--accent)}
+.home-today,.home-hero,.home-memos{margin:0 0 40px}
+.home-journal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.home-journal-card{display:block;border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;background:var(--paper);text-decoration:none;color:var(--ink)}
+.home-journal-card.is-upgrade{border-top:3px solid var(--up-green)}
+.home-journal-card.is-deals{border-top:3px solid var(--dl-amber)}
+.home-journal-card:hover{background:var(--paper-2)}
+.home-journal-kicker{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.06em;margin:0 0 8px}
+.is-upgrade .home-journal-kicker{color:var(--up-green)}
+.is-deals .home-journal-kicker{color:var(--dl-amber)}
+.home-journal-kicker time{color:var(--ink-soft);font-weight:400;font-family:var(--font-mono)}
+.home-journal-card h3{font-size:18px;line-height:1.55;margin:0 0 10px;font-weight:700}
+.home-journal-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-2);margin:0}
+.home-journal-go{color:var(--accent);white-space:nowrap}
+.home-hero-cover{display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--paper-2);margin:0 0 18px}
+.home-hero-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.home-hero-title{font-size:27px;line-height:1.45;margin:0 0 10px}
+.home-hero-title a{color:var(--ink);text-decoration:none}
+.home-hero-title a:hover{color:var(--accent)}
+.home-hero-excerpt{color:var(--ink-2);font-size:15.5px;line-height:1.85;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.home-hero-more{margin:0;font-size:14px}
+.home-hero-more a{color:var(--accent)}
+.home-memo-list{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:var(--paper)}
+.home-memo-row{display:flex;gap:14px;align-items:baseline;padding:12px 18px;border-bottom:1px dashed var(--line-soft);text-decoration:none;color:var(--ink-2);font-size:14.5px;line-height:1.7}
+.home-memo-row:last-child{border-bottom:0}
+.home-memo-row:hover{background:var(--paper-2)}
+.home-memo-row time{flex:none;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.home-list-head{margin-top:4px}
+/* 列表期刊卡降一档：无封面/摘要/标签，标题小一号 */
+.post-card.is-journal{padding:16px 6px}
+.post-card.is-journal .post-cover,.post-card.is-journal .post-card-excerpt,.post-card.is-journal .post-card-footer{display:none}
+.post-card.is-journal .post-card-title{font-size:17px;margin:0;color:var(--ink-2)}
+.post-card.is-journal .post-card-meta{margin-bottom:4px}
+@media (max-width:640px){
+  .home-journal-grid{grid-template-columns:1fr}
+  .home-journal-card{padding:16px 18px 14px}
+  .home-journal-card h3{font-size:17px}
+  .home-hero-title{font-size:22px}
+  .home-today,.home-hero,.home-memos{margin-bottom:32px}
+  .home-memo-row{padding:11px 14px;gap:10px}
+}
