@@ -12,6 +12,23 @@
   Content-Type: application/manifest+json; charset=utf-8
 /blogroll.opml
   Content-Type: text/x-opml; charset=utf-8
+/*.css
+  Cache-Control: public, max-age=3600, must-revalidate
+/*.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/images/*
+  Cache-Control: public, max-age=2592000
+/post-images/*
+  Cache-Control: public, max-age=2592000
+/feed.xml
+  Cache-Control: public, max-age=1800
+/llms.txt
+  Cache-Control: public, max-age=1800
+/llms-full.txt
+  Cache-Control: public, max-age=1800
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
 
 # Loria discovery start
 /*

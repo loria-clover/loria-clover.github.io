@@ -23,6 +23,9 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
 # Agent guide: https://loria.are.ink/llms.txt
 # Agent search: https://loria.are.ink/.well-known/search?q={query}
 # Agent index: https://loria.are.ink/search-index.json
