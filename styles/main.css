@@ -2533,3 +2533,40 @@ img{max-width:100%;height:auto}
   .dl-field{grid-template-columns:64px 1fr;gap:4px 12px;padding:11px 0}
   .dl-field dd{font-size:15px;line-height:1.8}
 }
+
+/* 每日升级条目重设计（2027-01-02 Eliauk：与羊毛日报同规格）。
+   索引一行一条（编号圆圈+短题+分数+箭头）；条目暖纸卡片，
+   分数右上、入口按钮、字段对齐、五维条收进浅绿底。 */
+.up-index{display:block;margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.up-index a{display:flex;align-items:center;gap:12px;width:auto;padding:12px 16px;border:0;border-bottom:1px solid var(--line-soft);border-radius:0;background:transparent;font-size:15px;line-height:1.5;color:var(--ink);text-decoration:none}
+.up-index a:last-child{border-bottom:0}
+.up-index a:hover{background:var(--paper-2)}
+.up-index .n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--up-green-soft);color:var(--up-green);font-family:var(--font-mono);font-size:13px;font-weight:700}
+.up-index .t{flex:1;font-size:15px;color:var(--ink);margin:0}
+.up-index .s{flex:none;display:inline;font-size:17px;font-weight:800;color:var(--up-green);font-family:-apple-system,sans-serif}
+.up-index a::after{content:"→";color:var(--ink-soft);font-size:14px}
+.up-item{position:relative;border:1px solid var(--line);border-radius:18px;padding:24px 26px 16px;margin:22px 0 0;background:var(--paper);scroll-margin-top:20px}
+.up-rank{display:none}
+.up-kicker{font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--up-green);margin:0 0 8px}
+.up-item h2{font-size:21px;line-height:1.45;margin:0}
+.up-score{text-align:right;flex:none}
+.up-score b{font-size:36px;line-height:1;color:var(--up-green);font-weight:800}
+.up-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.up-linkcard{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border:1px solid var(--up-green);border-radius:999px;background:transparent;color:var(--up-green);font-size:14px;font-weight:700;text-decoration:none}
+.up-linkcard:hover{background:var(--up-green);color:#fff}
+.up-linkcard small{font-family:var(--font-mono);font-size:12px;font-weight:400;opacity:.75}
+.up-fields{margin:8px 0 4px}
+.up-field{display:grid;grid-template-columns:76px 1fr;gap:6px 16px;padding:13px 0;border-top:1px solid var(--line-soft)}
+.up-field dt{font-size:13px;font-weight:700;color:var(--up-green);padding-top:4px;white-space:nowrap}
+.up-field dd{margin:0;font-size:15.5px;line-height:1.85;color:var(--ink)}
+.up-bars{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin:12px 0 8px;background:var(--up-green-soft);border-radius:12px;padding:14px 18px}
+@media (max-width:640px){
+  .up-index a{padding:11px 14px;font-size:14.5px}
+  .up-index .t{font-size:14.5px}
+  .up-item{padding:20px 18px 12px;border-radius:16px}
+  .up-item h2{font-size:19px}
+  .up-score b{font-size:30px}
+  .up-field{grid-template-columns:64px 1fr;gap:4px 12px;padding:11px 0}
+  .up-field dd{font-size:15px;line-height:1.8}
+  .up-bars{grid-template-columns:1fr}
+}
