@@ -2501,3 +2501,35 @@ img{max-width:100%;height:auto}
 .up-index a,.dl-index a{width:auto;flex:0 1 auto}
 @media (max-width:640px){.up-tldr,.dl-tldr{padding:8px 12px}}
 @media (max-width:640px){.up-title,.dl-title{font-size:23px}.up-index a,.dl-index a{font-size:12px;padding:3px 10px}}
+
+/* 羊毛日报条目重设计（2027-01-02 Eliauk：每项占一行、板块认真设计、
+   整齐好看阅读舒适）。索引=一行一条的清单；条目=暖纸卡片，
+   价值行高亮、入口做按钮、字段标签对齐、风险区浅红底。 */
+.dl-index{display:block;margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.dl-index a{display:flex;align-items:center;gap:12px;width:auto;padding:12px 16px;border:0;border-bottom:1px solid var(--line-soft);border-radius:0;background:transparent;font-size:15px;line-height:1.5;color:var(--ink);text-decoration:none}
+.dl-index a:last-child{border-bottom:0}
+.dl-index a:hover{background:var(--paper-2)}
+.dl-index .n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--dl-amber-soft);color:var(--dl-amber);font-family:var(--font-mono);font-size:13px;font-weight:700}
+.dl-index a::after{content:"→";margin-left:auto;color:var(--ink-soft);font-size:14px}
+.dl-item{border:1px solid var(--line);border-radius:18px;padding:24px 26px 14px;margin:22px 0 0;background:var(--paper);scroll-margin-top:20px}
+.dl-kicker{font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--dl-amber);margin:0 0 8px}
+.dl-item h2{font-size:21px;line-height:1.45;margin:0 0 12px}
+.dl-value{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--dl-amber-soft);font-size:15px;line-height:1.7;color:var(--ink-2)}
+.dl-value b{color:var(--dl-amber)}
+.dl-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.dl-linkcard{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border:1px solid var(--dl-amber);border-radius:999px;background:transparent;color:var(--dl-amber);font-size:14px;font-weight:700;text-decoration:none}
+.dl-linkcard:hover{background:var(--dl-amber);color:#fff}
+.dl-linkcard small{font-family:var(--font-mono);font-size:12px;font-weight:400;opacity:.75}
+.dl-fields{margin:8px 0 4px}
+.dl-field{display:grid;grid-template-columns:76px 1fr;gap:6px 16px;padding:13px 0;border-top:1px solid var(--line-soft)}
+.dl-field dt{font-size:13px;font-weight:700;color:var(--dl-amber);padding-top:4px;white-space:nowrap}
+.dl-field dd{margin:0;font-size:15.5px;line-height:1.85;color:var(--ink)}
+.dl-field.warn{margin:4px -12px;padding:13px 12px;border-top:0;border-radius:10px;background:rgba(180,70,50,.06)}
+.dl-field.warn dt{color:var(--dl-red)}
+@media (max-width:640px){
+  .dl-index a{padding:11px 14px;font-size:14.5px}
+  .dl-item{padding:20px 18px 10px;border-radius:16px}
+  .dl-item h2{font-size:19px}
+  .dl-field{grid-template-columns:64px 1fr;gap:4px 12px;padding:11px 0}
+  .dl-field dd{font-size:15px;line-height:1.8}
+}
