@@ -2681,3 +2681,28 @@ img{max-width:100%;height:auto}
   .hj-title{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.home-journal-card{transition:none}.home-journal-card:hover{transform:none}}
+
+/* 首页期刊条（2027-01-02 Eliauk：封面卡与文章卡太相近）：
+   纯文字编辑部风格——不用封面图、不用圆角卡片。整区细线
+   上下收尾，每行大期号数字+刊名/标题+右侧信息箭头，
+   行间细线分隔，像报纸目录/期刊架，与文章列表彻底区分。 */
+.home-journals{border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.hj-row{--hj:var(--up-green);display:flex;align-items:center;gap:22px;padding:20px 10px;border-bottom:1px solid var(--line-soft);text-decoration:none;color:var(--ink)}
+.hj-row:last-child{border-bottom:0}
+.hj-row.is-deals{--hj:var(--dl-amber)}
+.hj-row:hover{background:var(--paper-2)}
+.hj-no{flex:none;min-width:64px;text-align:center;font-family:var(--font-mono);font-size:44px;font-weight:700;line-height:1;color:var(--hj)}
+.hj-main{flex:1;min-width:0}
+.hj-row .hj-kicker{display:block;font-family:-apple-system,"PingFang SC",sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--hj);margin:0 0 6px}
+.hj-row .hj-title{display:block;font-size:19px;line-height:1.5;font-weight:700;color:var(--ink);overflow-wrap:break-word}
+.hj-row:hover .hj-title{color:var(--hj)}
+.hj-side{flex:none;display:flex;align-items:center;gap:16px}
+.hj-row .hj-meta{font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;letter-spacing:.02em;color:var(--ink-soft);white-space:nowrap}
+.hj-row .hj-arrow{font-size:18px;color:var(--hj)}
+@media (max-width:640px){
+  .hj-row{gap:14px;padding:16px 4px}
+  .hj-no{min-width:46px;font-size:34px}
+  .hj-row .hj-title{font-size:16.5px;line-height:1.55}
+  .hj-side{gap:8px}
+  .hj-row .hj-meta{display:none}
+}
